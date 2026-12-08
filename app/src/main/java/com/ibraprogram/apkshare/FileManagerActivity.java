@@ -542,7 +542,8 @@ public class FileManagerActivity extends Activity implements FileJob.Callback {
         String p = current.getAbsolutePath();
         if (v != null) {
             String rel = p.length() > v.path.length() ? p.substring(v.path.length() + 1) : "";
-            pathText.setText(rel.isEmpty() ? v.title : v.title + "  ›  " + rel.replace("/", "  ›  "));
+            String sep = "\u200F  ›  \u200F";
+            pathText.setText(rel.isEmpty() ? v.title : v.title + sep + rel.replace("/", sep));
         } else {
             pathText.setText(p);
         }
@@ -771,8 +772,8 @@ public class FileManagerActivity extends Activity implements FileJob.Callback {
                     int per = j.totalBytes > 0 ? (int) (1000L * j.doneBytes / j.totalBytes) : 0;
                     jobBar.setProgress(Math.min(per, 1000));
                     jobPct.setText(getString(R.string.fm_progress_fmt, per / 10,
-                            Formatter.formatShortFileSize(FileManagerActivity.this, j.doneBytes),
-                            Formatter.formatShortFileSize(FileManagerActivity.this, j.totalBytes)));
+                            "\u200E" + Formatter.formatShortFileSize(FileManagerActivity.this, j.doneBytes) + "\u200E",
+                            "\u200E" + Formatter.formatShortFileSize(FileManagerActivity.this, j.totalBytes) + "\u200E"));
                 }
                 jobCount.setText(getString(R.string.fm_files_fmt, Math.min(j.doneFiles + 1, Math.max(j.totalFiles, 1)),
                         Math.max(j.totalFiles, 1)));

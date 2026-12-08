@@ -132,6 +132,11 @@ public class FileAdapter extends BaseAdapter {
         return selected.size();
     }
 
+    /** حجم بصيغة سليمة داخل نص عربي (5.9 GB وليس GB 5.9). */
+    private String size(long b) {
+        return "\u200E" + Formatter.formatShortFileSize(ctx, b) + "\u200E";
+    }
+
     public void shutdown() {
         exec.shutdownNow();
     }
@@ -198,7 +203,7 @@ public class FileAdapter extends BaseAdapter {
             h.name.setText(v.title);
             if (v.total > 0) {
                 h.sub.setText(ctx.getString(R.string.fm_free_fmt,
-                        Formatter.formatShortFileSize(ctx, v.free), Formatter.formatShortFileSize(ctx, v.total)));
+                        size(v.free), size(v.total)));
                 h.bar.setVisibility(View.VISIBLE);
                 h.bar.setProgress((int) (1000 * (v.total - v.free) / v.total));
             } else {
@@ -221,7 +226,7 @@ public class FileAdapter extends BaseAdapter {
         }
         String date = e.modified > 0 ? dateFmt.format(new Date(e.modified)) : "";
         if (e.dir) h.sub.setText(ctx.getString(R.string.fm_folder) + (date.isEmpty() ? "" : "  •  " + date));
-        else h.sub.setText(Formatter.formatShortFileSize(ctx, e.size) + (date.isEmpty() ? "" : "  •  " + date));
+        else h.sub.setText(size(e.size) + (date.isEmpty() ? "" : "  •  " + date));
 
         boolean sel = selected.contains(e.file.getAbsolutePath());
         h.check.setVisibility(selectionMode ? View.VISIBLE : View.GONE);

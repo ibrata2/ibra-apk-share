@@ -8,7 +8,6 @@ log(){ echo "== $*" | tee -a shots/log.txt; }
 adb root; sleep 4; adb wait-for-device
 adb shell wm size 1024x600
 adb shell wm density 160
-adb shell settings put system user_rotation 1
 adb shell settings put system accelerometer_rotation 0
 adb install -r -g app/build/outputs/apk/release/app-release.apk 2>&1 | tee -a shots/log.txt
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow
@@ -19,6 +18,7 @@ adb shell "dd if=/dev/zero of=/sdcard/Movies/Car/big_video.mp4 bs=1048576 count=
 adb shell "for i in 1 2 3 4 5 6; do echo x > /sdcard/Music/song_\$i.mp3; done"
 adb shell "echo x > /sdcard/Movies/Car/clip.mkv; echo x > /sdcard/Movies/Car/photo.jpg"
 adb shell cp /data/app/$PKG*/base.apk /sdcard/Download/Ibra-APK-Share.apk
+for i in $(seq 1 20); do adb shell sm list-volumes public | grep -q " mounted" && break; sleep 2; done
 adb shell sm list-volumes all | tee -a shots/log.txt
 adb shell ls /storage | tee -a shots/log.txt
 
@@ -82,6 +82,7 @@ if tap "كارت الذاكرة" || tap "فلاش USB"; then
 fi
 
 tap "التطبيقات"; shot back_to_apps 3
+adb logcat -d -s IbraStorage > shots/storage_log.txt
 adb logcat -d -b crash > shots/crash.txt
 adb logcat -d | grep -E "AndroidRuntime|$PKG|FATAL" | tail -200 > shots/logcat.txt
 log "done"

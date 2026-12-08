@@ -96,12 +96,16 @@ public final class Storage {
                             desc = (String) v.getClass().getMethod("getDescription", Context.class).invoke(v, c);
                         } catch (Exception ignored) {
                         }
+                        android.util.Log.i("IbraStorage", "system volume " + p + " state=" + state + " desc=" + desc
+                                + " dir=" + new File(p).isDirectory() + " read=" + new File(p).canRead());
                         add(out, seen, new File(p), guessKind(p, desc), desc, false);
-                    } catch (Exception ignored) {
+                    } catch (Exception e) {
+                        android.util.Log.w("IbraStorage", "volume error", e);
                     }
                 }
             }
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            android.util.Log.w("IbraStorage", "volume list error", e);
         }
 
         // مجلدات التطبيق على كل وحدة
@@ -147,6 +151,7 @@ public final class Storage {
             } catch (Exception ignored) {
             }
         }
+        for (Volume v : list) android.util.Log.i("IbraStorage", "-> " + v.title + " " + v.path);
         cached = list;
         return list;
     }
