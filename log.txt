@@ -1,0 +1,213 @@
+Performing Streamed Install
+Success
+/mnt/usb_storage:
+total 0
+drwxr-xr-x  3 root root    60 2026-12-08 09:38 .
+drwxr-xr-x 11 root system 240 2026-12-08 09:38 ..
+drwxr-xr-x  3 root root    60 2026-12-08 09:38 USB_DISK0
+
+/mnt/usb_storage/USB_DISK0:
+total 0
+drwxr-xr-x 3 root root 60 2026-12-08 09:38 .
+drwxr-xr-x 3 root root 60 2026-12-08 09:38 ..
+drwxrwxrwx 4 root root 80 2026-12-08 09:38 udisk0
+
+/mnt/usb_storage/USB_DISK0/udisk0:
+total 0
+drwxrwxrwx 4 root root 80 2026-12-08 09:38 .
+drwxr-xr-x 3 root root 60 2026-12-08 09:38 ..
+drwxrwxrwx 2 root root 60 2026-12-08 09:38 Songs
+drwxrwxrwx 2 root root 40 2026-12-08 09:38 Videos
+
+/mnt/usb_storage/USB_DISK0/udisk0/Songs:
+total 4
+drwxrwxrwx 2 root root 60 2026-12-08 09:38 .
+drwxrwxrwx 4 root root 80 2026-12-08 09:38 ..
+-rwxrwxrwx 1 root root  2 2026-12-08 09:38 old_song.mp3
+
+/mnt/usb_storage/USB_DISK0/udisk0/Videos:
+total 0
+drwxrwxrwx 2 root root 40 2026-12-08 09:38 .
+drwxrwxrwx 4 root root 80 2026-12-08 09:38 ..
+private mounted null
+public:253,80 mounted 0000-0000
+emulated mounted null
+emulated
+self
+== shot shots/01_apps.png
+== tap الملفات @ 320 122
+== shot shots/02_files_root.png
+== tap ذاكرة الجهاز @ 444 188
+== shot shots/03_internal.png
+== tap Movies @ 444 371
+== tap Car @ 444 195
+== shot shots/04_car_folder.png
+== tap big_video.mp4 @ 444 195
+== shot shots/05_selected.png
+== tap photo.jpg @ 468 283
+== shot shots/06_selected_two.png
+== tap نسخ @ 582 559
+== shot shots/07_clipboard.png
+== tap الرئيسية @ 532 128
+== tap ذاكرة الجهاز @ 444 188
+== tap Download @ 132 283
+== shot shots/08_download_paste_bar.png
+== tap لصق هنا @ 173 559
+== shot shots/09_copy_progress.png
+== shot shots/10_copy_done.png
+== tap big_video.mp4 @ 444 195
+== tap تسمية @ 268 559
+== shot shots/11_rename_dialog.png
+== tap الرئيسية @ 532 128
+== tap فلاش USB @ 132 188
+== shot shots/12_usb_root.png
+== tap udisk0 @ 444 195
+== shot shots/13_usb_inside.png
+== tap مجلد جديد @ 174 128
+== tap تم @ 434 219
+== shot shots/14_usb_new_folder.png
+== tap الرئيسية @ 532 128
+== tap ذاكرة الجهاز @ 444 188
+== tap Music @ 132 371
+== tap song_1.mp3 @ 444 195
+== tap الكل @ 163 559
+== shot shots/15_music_all.png
+== tap نقل @ 478 559
+== tap الرئيسية @ 532 128
+== tap فلاش USB @ 132 188
+== tap udisk0 @ 444 195
+== tap Songs @ 444 195
+== shot shots/16_usb_paste_bar.png
+== tap لصق هنا @ 173 559
+== shot shots/17_usb_after_move.png
+== tap الرئيسية @ 532 128
+== tap ذاكرة الجهاز @ 444 188
+== tap Movies @ 444 371
+== tap Car @ 444 195
+== tap big_video.mp4 @ 444 195
+== tap نسخ @ 582 559
+== tap الرئيسية @ 532 128
+== tap فلاش USB @ 132 188
+== tap udisk0 @ 444 195
+== tap Videos @ 132 195
+== tap لصق هنا @ 173 559
+== shot shots/18_usb_video_progress.png
+== shot shots/19_usb_video_done.png
+== tap big_video.mp4 @ 444 195
+== tap حذف @ 373 559
+== shot shots/20_delete_confirm.png
+== tap حذف @ 434 363
+== shot shots/21_after_delete.png
+/mnt/usb_storage:
+total 0
+drwxr-xr-x  3 root root    60 2026-12-08 09:38 .
+drwxr-xr-x 11 root system 240 2026-12-08 09:38 ..
+drwxr-xr-x  3 root root    60 2026-12-08 09:38 USB_DISK0
+
+/mnt/usb_storage/USB_DISK0:
+total 0
+drwxr-xr-x 3 root root  60 2026-12-08 09:38 .
+drwxr-xr-x 3 root root  60 2026-12-08 09:38 ..
+drwxrwxrwx 5 root root 100 2026-12-08 09:40 udisk0
+
+/mnt/usb_storage/USB_DISK0/udisk0:
+total 0
+drwxrwxrwx 5 root   root   100 2026-12-08 09:40 .
+drwxr-xr-x 3 root   root    60 2026-12-08 09:38 ..
+drwxrwxrwx 2 root   root   180 2026-12-08 09:40 Songs
+drwxrwxrwx 2 root   root    40 2026-12-08 09:41 Videos
+drwx------ 2 u0_a79 u0_a79  40 2026-12-08 09:40 مجلد جديد
+
+/mnt/usb_storage/USB_DISK0/udisk0/Songs:
+total 28
+drwxrwxrwx 2 root   root   180 2026-12-08 09:40 .
+drwxrwxrwx 5 root   root   100 2026-12-08 09:40 ..
+-rwxrwxrwx 1 root   root     2 2026-12-08 09:38 old_song.mp3
+-rw------- 1 u0_a79 u0_a79   2 2026-12-08 09:38 song_1.mp3
+-rw------- 1 u0_a79 u0_a79   2 2026-12-08 09:38 song_2.mp3
+-rw------- 1 u0_a79 u0_a79   2 2026-12-08 09:38 song_3.mp3
+-rw------- 1 u0_a79 u0_a79   2 2026-12-08 09:38 song_4.mp3
+-rw------- 1 u0_a79 u0_a79   2 2026-12-08 09:38 song_5.mp3
+-rw------- 1 u0_a79 u0_a79   2 2026-12-08 09:38 song_6.mp3
+
+/mnt/usb_storage/USB_DISK0/udisk0/Videos:
+total 0
+drwxrwxrwx 2 root root  40 2026-12-08 09:41 .
+drwxrwxrwx 5 root root 100 2026-12-08 09:40 ..
+
+/mnt/usb_storage/USB_DISK0/udisk0/مجلد جديد:
+total 0
+drwx------ 2 u0_a79 u0_a79  40 2026-12-08 09:40 .
+drwxrwxrwx 5 root   root   100 2026-12-08 09:40 ..
+--- internal Music after move:
+total 8
+drwxrwx--x  2 root sdcard_rw 4096 2026-12-08 09:40 .
+drwxrwx--x 12 root sdcard_rw 4096 2026-12-08 09:38 ..
+== tap نقل الملفات @ 117 63
+== shot shots/22_transfer_tab.png
+== tap تشغيل الاستقبال @ 546 231
+== shot shots/23_wifi_on.png
+== server addr=192.168.232.2:8080 pin=8868
+--- hello
+{"app":"IbraApkShare","name":"Google Android SDK built for x86","v":1}
+--- wrong pin
+{"error":"pin"}
+--- info
+{"name":"Google Android SDK built for x86","receive":"\/storage\/emulated\/0\/Download\/Ibra APK Share\/Received","volumes":[{"title":"ذاكرة الجهاز","path":"\/storage\/emulated\/0","kind":"internal","free":5556363264,"total":6240665600},{"title":"فلاش USB","path":"\/mnt\/usb_storage\/USB_DISK0","kind":"usb","free":1048023040,"total":1048023040}]}
+--- list
+{"path":"\/storage\/emulated\/0\/Download","volume":"ذاكرة الجهاز","volumePath":"\/storage\/emulated\/0","items":[{"name":"Ibra APK Share","path":"\/storage\/emulated\/0\/Download\/Ibra APK Share","dir":true,"size":0,"modified":1796722928000},{"name":"big_video.mp4","path":"\/storage\/emulated\/0\/Download\/big_video.mp4","dir":false,"size":262144000,"modified":1796722715000},{"name":"Ibra-APK-Share.apk","path":"\/storage\/emulated\/0\/Download\/Ibra-APK-Share.apk","dir":false,"size":839355,"modified":1796722715000},{"name":"photo.jpg","path":"\/storage\/emulated\/0\/Download\/photo
+--- upload
+{"ok":true,"path":"\/storage\/emulated\/0\/Download\/Ibra APK Share\/Received\/from_iphone.mov","name":"from_iphone.mov"}
+--- download back
+200 5000000
+ROUNDTRIP SAME
+--- apps
+{"apps":[{"name":"Ibra APK Share","pkg":"com.ibraprogram.apkshare","version":"1.2.0","size":839355,"split":false}]}
+--- apk
+200 839355
+  1190929                     80 files
+--- page
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capab
+== web screenshot via google-chrome
+== shot shots/24_wifi_after_transfer.png
+cloud up 201
+meta up 201
+== tap استلام برمز @ 94 247
+== shot shots/25_code_entry.png
+== tap بحث @ 434 256
+== shot shots/26_code_found.png
+== tap تنزيل @ 437 378
+== shot shots/27_code_downloaded.png
+total 6848
+drwxrwx--x 2 root sdcard_rw    4096 2026-12-08 09:42 .
+drwxrwx--x 3 root sdcard_rw    4096 2026-12-08 09:42 ..
+-rw-rw---- 1 root sdcard_rw 5000000 2026-12-08 09:42 from_iphone.mov
+-rw-rw---- 1 root sdcard_rw 2000000 2026-12-08 09:42 song_from_iphone.mp3
+bin after once-download: 404
+== tap فتح المجلد @ 427 363
+== shot shots/28_received_folder.png
+== tap نقل الملفات @ 117 63
+== tap إرسال ملفات @ 234 252
+== tap ذاكرة الجهاز @ 444 122
+== tap Download @ 156 217
+== tap photo.jpg @ 156 217
+== shot shots/29_pick_mode.png
+== tap إرسال @ 529 559
+== shot shots/30_send_options.png
+== tap رفع @ 434 496
+== shot shots/31_send_code.png
+== app sent code=833280
+BIN FILES [('ibra-meta.json', 82), ('photo.jpg', 2)]
+{"v":1,"expires":1796724200264,"once":true,"from":"Android","names":["photo.jpg"]}== tap تم @ 434 384
+== shot shots/32_active_codes.png
+== tap حذف @ 82 364
+after app delete: 404
+== tap إيقاف @ 546 589
+== tap التطبيقات @ 523 63
+== shot shots/33_back_to_apps.png
+== done

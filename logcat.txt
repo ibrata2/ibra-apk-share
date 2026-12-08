@@ -1,0 +1,200 @@
+12-08 09:41:14.707  5576  5576 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:14.746  5576  5576 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:41:15.776  5576  5576 D AndroidRuntime: Shutting down VM
+12-08 09:41:15.912  5589  5589 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:15.965  5589  5589 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:41:15.969  5589  5589 D AndroidRuntime: Shutting down VM
+12-08 09:41:17.084  5599  5599 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:17.125  5599  5599 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:41:18.143  5599  5599 D AndroidRuntime: Shutting down VM
+12-08 09:41:18.284  5612  5612 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:18.325  5612  5612 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:41:18.329  5612  5612 D AndroidRuntime: Shutting down VM
+12-08 09:41:20.454  5623  5623 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:20.498  5623  5623 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:41:21.525  5623  5623 D AndroidRuntime: Shutting down VM
+12-08 09:41:21.659  5636  5636 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:21.699  5636  5636 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:41:21.703  5636  5636 D AndroidRuntime: Shutting down VM
+12-08 09:41:23.824  5646  5646 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:23.866  5646  5646 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:41:24.886  5646  5646 D AndroidRuntime: Shutting down VM
+12-08 09:41:25.028  5660  5660 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:25.069  5660  5660 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:41:25.073  5660  5660 D AndroidRuntime: Shutting down VM
+12-08 09:41:27.196  5670  5670 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:27.239  5670  5670 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:41:28.259  5670  5670 D AndroidRuntime: Shutting down VM
+12-08 09:41:28.441  5682  5682 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:28.484  5682  5682 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:41:28.488  5682  5682 D AndroidRuntime: Shutting down VM
+12-08 09:41:30.607  5693  5693 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:30.649  5693  5693 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:41:31.668  5693  5693 D AndroidRuntime: Shutting down VM
+12-08 09:41:31.850  5705  5705 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:31.894  5705  5705 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:41:31.897  5705  5705 D AndroidRuntime: Shutting down VM
+12-08 09:41:44.683  5728  5728 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:44.723  5728  5728 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:41:45.751  5728  5728 D AndroidRuntime: Shutting down VM
+12-08 09:41:45.925  5741  5741 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:45.964  5741  5741 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:41:47.170  5741  5741 D AndroidRuntime: Shutting down VM
+12-08 09:41:47.284  5751  5751 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:47.325  5751  5751 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:41:48.362  5751  5751 D AndroidRuntime: Shutting down VM
+12-08 09:41:48.537  5764  5764 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:48.576  5764  5764 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:41:48.579  5764  5764 D AndroidRuntime: Shutting down VM
+12-08 09:41:48.612  1420  1420 D SurfaceFlinger: duplicate layer name: changing com.ibraprogram.apkshare/com.ibraprogram.apkshare.FileManagerActivity to com.ibraprogram.apkshare/com.ibraprogram.apkshare.FileManagerActivity#1
+12-08 09:41:50.772  5779  5779 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:50.814  5779  5779 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:41:51.839  5779  5779 D AndroidRuntime: Shutting down VM
+12-08 09:41:51.971  5791  5791 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:52.011  5791  5791 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:41:52.016  5791  5791 D AndroidRuntime: Shutting down VM
+12-08 09:41:56.234  5814  5814 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:56.276  5814  5814 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:41:57.292  5814  5814 D AndroidRuntime: Shutting down VM
+12-08 09:41:57.427  5826  5826 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:41:57.468  5826  5826 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:41:57.471  5826  5826 D AndroidRuntime: Shutting down VM
+12-08 09:41:57.483  1619  3804 I ActivityManager: START u0 {flg=0x24000000 cmp=com.ibraprogram.apkshare/.MainActivity} from uid 10079
+12-08 09:41:57.486  1619  3804 I ActivityManager: START u0 {cmp=com.ibraprogram.apkshare/.TransferActivity} from uid 10079
+12-08 09:41:57.486  1619  3804 W ActivityManager: startActivity called from non-Activity context; forcing Intent.FLAG_ACTIVITY_NEW_TASK for: Intent { cmp=com.ibraprogram.apkshare/.TransferActivity }
+12-08 09:41:57.550  1619  1655 I ActivityManager: Displayed com.ibraprogram.apkshare/.TransferActivity: +58ms
+12-08 09:42:00.681  5844  5844 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:00.723  5844  5844 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:42:01.734  5844  5844 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@34658; boundsInParent: Rect(0, 0 - 272, 0); boundsInScreen: Rect(28, 279 - 300, 279); packageName: com.ibraprogram.apkshare; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.ibraprogram.apkshare:id/sendsList; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-08 09:42:01.739  5844  5844 D AndroidRuntime: Shutting down VM
+12-08 09:42:01.916  5857  5857 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:01.957  5857  5857 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:42:01.962  5857  5857 D AndroidRuntime: Shutting down VM
+12-08 09:42:06.158  5878  5878 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:06.200  5878  5878 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:42:07.212  5878  5878 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3465f; boundsInParent: Rect(0, 0 - 272, 0); boundsInScreen: Rect(28, 279 - 300, 279); packageName: com.ibraprogram.apkshare; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.ibraprogram.apkshare:id/sendsList; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-08 09:42:07.216  5878  5878 D AndroidRuntime: Shutting down VM
+12-08 09:42:07.386  5891  5891 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:07.429  5891  5891 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:42:08.443  5891  5891 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@34669; boundsInParent: Rect(0, 0 - 272, 0); boundsInScreen: Rect(28, 279 - 300, 279); packageName: com.ibraprogram.apkshare; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.ibraprogram.apkshare:id/sendsList; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-08 09:42:08.447  5891  5891 D AndroidRuntime: Shutting down VM
+12-08 09:42:08.560  3472  5905 I zygote  : Deoptimizing java.util.List com.ibraprogram.apkshare.Storage.volumes(android.content.Context) due to JIT inline cache
+12-08 09:42:21.716  5919  5919 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:21.762  5919  5919 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:42:21.766  5919  5919 D AndroidRuntime: Shutting down VM
+12-08 09:42:26.937  5936  5936 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:26.979  5936  5936 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:42:27.993  5936  5936 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3466d; boundsInParent: Rect(0, 0 - 272, 0); boundsInScreen: Rect(28, 279 - 300, 279); packageName: com.ibraprogram.apkshare; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.ibraprogram.apkshare:id/sendsList; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-08 09:42:27.996  5936  5936 D AndroidRuntime: Shutting down VM
+12-08 09:42:28.132  5948  5948 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:28.173  5948  5948 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:42:28.178  5948  5948 D AndroidRuntime: Shutting down VM
+12-08 09:42:28.213  1420  1420 D SurfaceFlinger: duplicate layer name: changing com.ibraprogram.apkshare/com.ibraprogram.apkshare.TransferActivity to com.ibraprogram.apkshare/com.ibraprogram.apkshare.TransferActivity#1
+12-08 09:42:30.295  5960  5960 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:30.336  5960  5960 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:42:30.353  5960  5960 D AndroidRuntime: Shutting down VM
+12-08 09:42:31.549  5976  5976 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:31.590  5976  5976 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:42:32.626  5976  5976 D AndroidRuntime: Shutting down VM
+12-08 09:42:32.758  5989  5989 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:32.797  5989  5989 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:42:32.800  5989  5989 D AndroidRuntime: Shutting down VM
+12-08 09:42:34.092  1420  1420 D SurfaceFlinger: duplicate layer name: changing com.ibraprogram.apkshare/com.ibraprogram.apkshare.TransferActivity to com.ibraprogram.apkshare/com.ibraprogram.apkshare.TransferActivity#1
+12-08 09:42:38.992  6011  6011 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:39.033  6011  6011 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:42:40.055  6011  6011 D AndroidRuntime: Shutting down VM
+12-08 09:42:40.192  6023  6023 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:40.231  6023  6023 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:42:40.235  6023  6023 D AndroidRuntime: Shutting down VM
+12-08 09:42:42.124  1420  1420 D SurfaceFlinger: duplicate layer name: changing com.ibraprogram.apkshare/com.ibraprogram.apkshare.TransferActivity to com.ibraprogram.apkshare/com.ibraprogram.apkshare.TransferActivity#1
+12-08 09:42:50.973  6052  6052 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:51.014  6052  6052 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:42:52.041  6052  6052 D AndroidRuntime: Shutting down VM
+12-08 09:42:52.215  6064  6064 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:52.256  6064  6064 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:42:52.259  6064  6064 D AndroidRuntime: Shutting down VM
+12-08 09:42:52.278  1619  1924 I ActivityManager: START u0 {cmp=com.ibraprogram.apkshare/.FileManagerActivity (has extras)} from uid 10079
+12-08 09:42:52.417  1619  1655 I ActivityManager: Displayed com.ibraprogram.apkshare/.FileManagerActivity: +103ms
+12-08 09:42:56.452  6089  6089 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:56.495  6089  6089 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:42:57.515  6089  6089 D AndroidRuntime: Shutting down VM
+12-08 09:42:57.658  6102  6102 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:42:57.698  6102  6102 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:42:57.701  6102  6102 D AndroidRuntime: Shutting down VM
+12-08 09:42:57.714  1619  4412 I ActivityManager: START u0 {flg=0x24000000 cmp=com.ibraprogram.apkshare/.MainActivity} from uid 10079
+12-08 09:42:57.721  1619  4412 I ActivityManager: START u0 {cmp=com.ibraprogram.apkshare/.TransferActivity} from uid 10079
+12-08 09:42:57.721  1619  4412 W ActivityManager: startActivity called from non-Activity context; forcing Intent.FLAG_ACTIVITY_NEW_TASK for: Intent { cmp=com.ibraprogram.apkshare/.TransferActivity }
+12-08 09:42:57.781  1619  1655 I ActivityManager: Displayed com.ibraprogram.apkshare/.TransferActivity: +52ms
+12-08 09:43:00.814  6114  6114 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:00.853  6114  6114 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:43:01.866  6114  6114 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4f291; boundsInParent: Rect(0, 0 - 272, 0); boundsInScreen: Rect(28, 279 - 300, 279); packageName: com.ibraprogram.apkshare; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.ibraprogram.apkshare:id/sendsList; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-08 09:43:01.870  6114  6114 D AndroidRuntime: Shutting down VM
+12-08 09:43:02.052  6127  6127 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:02.094  6127  6127 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:43:02.098  6127  6127 D AndroidRuntime: Shutting down VM
+12-08 09:43:02.104  1619  1630 I ActivityManager: START u0 {cmp=com.ibraprogram.apkshare/.FileManagerActivity (has extras)} from uid 10079
+12-08 09:43:02.154  1619  1655 I ActivityManager: Displayed com.ibraprogram.apkshare/.FileManagerActivity: +45ms
+12-08 09:43:05.241  6140  6140 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:05.284  6140  6140 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:43:06.307  6140  6140 D AndroidRuntime: Shutting down VM
+12-08 09:43:06.445  6153  6153 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:06.487  6153  6153 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:43:06.490  6153  6153 D AndroidRuntime: Shutting down VM
+12-08 09:43:08.606  6166  6166 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:08.649  6166  6166 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:43:09.670  6166  6166 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6970b; boundsInParent: Rect(0, 0 - 164, 18); boundsInScreen: Rect(386, 495 - 550, 493); packageName: com.ibraprogram.apkshare; className: android.widget.TextView; text: مجلد  •  Dec 8, 2026; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.ibraprogram.apkshare:id/sub; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-08 09:43:09.670  6166  6166 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@613a8; boundsInParent: Rect(0, 0 - 164, 18); boundsInScreen: Rect(74, 495 - 238, 493); packageName: com.ibraprogram.apkshare; className: android.widget.TextView; text: مجلد  •  Dec 8, 2026; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.ibraprogram.apkshare:id/sub; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-08 09:43:09.678  6166  6166 D AndroidRuntime: Shutting down VM
+12-08 09:43:09.855  6179  6179 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:09.894  6179  6179 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:43:09.897  6179  6179 D AndroidRuntime: Shutting down VM
+12-08 09:43:12.016  6191  6191 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:12.063  6191  6191 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:43:13.086  6191  6191 D AndroidRuntime: Shutting down VM
+12-08 09:43:13.233  6206  6206 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:13.274  6206  6206 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:43:13.279  6206  6206 D AndroidRuntime: Shutting down VM
+12-08 09:43:15.486  6221  6221 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:15.533  6221  6221 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:43:16.555  6221  6221 D AndroidRuntime: Shutting down VM
+12-08 09:43:16.731  6234  6234 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:16.772  6234  6234 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:43:16.774  6234  6234 D AndroidRuntime: Shutting down VM
+12-08 09:43:18.697  3472  3493 I chatty  : uid=10079(com.ibraprogram.apkshare) RenderThread identical 30 lines
+12-08 09:43:18.979  6249  6249 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:19.021  6249  6249 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:43:20.038  6249  6249 D AndroidRuntime: Shutting down VM
+12-08 09:43:20.215  6262  6262 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:20.256  6262  6262 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:43:20.258  6262  6262 D AndroidRuntime: Shutting down VM
+12-08 09:43:22.851  1420  1420 D SurfaceFlinger: duplicate layer name: changing com.ibraprogram.apkshare/com.ibraprogram.apkshare.TransferActivity to com.ibraprogram.apkshare/com.ibraprogram.apkshare.TransferActivity#1
+12-08 09:43:30.459  6282  6282 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:30.500  6282  6282 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:43:31.518  6282  6282 D AndroidRuntime: Shutting down VM
+12-08 09:43:33.217  6296  6296 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:33.262  6296  6296 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:43:34.296  6296  6296 D AndroidRuntime: Shutting down VM
+12-08 09:43:34.466  6308  6308 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:34.511  6308  6308 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:43:34.517  6308  6308 D AndroidRuntime: Shutting down VM
+12-08 09:43:36.720  6328  6328 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:36.763  6328  6328 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:43:37.916  6328  6328 D AndroidRuntime: Shutting down VM
+12-08 09:43:38.060  6342  6342 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:38.100  6342  6342 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:43:38.104  6342  6342 D AndroidRuntime: Shutting down VM
+12-08 09:43:43.737  6353  6353 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:43.776  6353  6353 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:43:44.790  6353  6353 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4f2dd; boundsInParent: Rect(0, 0 - 272, 0); boundsInScreen: Rect(28, 279 - 300, 279); packageName: com.ibraprogram.apkshare; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.ibraprogram.apkshare:id/sendsList; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-08 09:43:44.794  6353  6353 D AndroidRuntime: Shutting down VM
+12-08 09:43:44.969  6368  6368 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:45.010  6368  6368 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:43:45.013  6368  6368 D AndroidRuntime: Shutting down VM
+12-08 09:43:46.132  6378  6378 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:46.176  6378  6378 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 09:43:47.189  6378  6378 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4f2e2; boundsInParent: Rect(0, 0 - 272, 0); boundsInScreen: Rect(28, 279 - 300, 279); packageName: com.ibraprogram.apkshare; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.ibraprogram.apkshare:id/sendsList; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-08 09:43:47.193  6378  6378 D AndroidRuntime: Shutting down VM
+12-08 09:43:47.377  6391  6391 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 09:43:47.420  6391  6391 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 09:43:47.425  6391  6391 D AndroidRuntime: Shutting down VM
+12-08 09:43:47.431  1619  3960 I ActivityManager: START u0 {flg=0x24000000 cmp=com.ibraprogram.apkshare/.MainActivity} from uid 10079
