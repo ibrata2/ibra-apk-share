@@ -84,6 +84,11 @@ public final class Storage {
                     try {
                         String p = volPath(v);
                         if (p == null) continue;
+                        // بعض الأجهزة ترجع مسار /mnt/media_rw غير المقروء، والمسار الصحيح تحت /storage
+                        if (p.startsWith("/mnt/media_rw/") && !new File(p).canRead()) {
+                            File alt = new File("/storage/" + new File(p).getName());
+                            if (alt.canRead()) p = alt.getPath();
+                        }
                         String state = null;
                         try {
                             state = (String) v.getClass().getMethod("getState").invoke(v);

@@ -18,6 +18,14 @@ adb shell "dd if=/dev/zero of=/sdcard/Movies/Car/big_video.mp4 bs=1048576 count=
 adb shell "for i in 1 2 3 4 5 6; do echo x > /sdcard/Music/song_\$i.mp3; done"
 adb shell "echo x > /sdcard/Movies/Car/clip.mkv; echo x > /sdcard/Movies/Car/photo.jpg"
 adb shell cp /data/app/$PKG*/base.apk /sdcard/Download/Ibra-APK-Share.apk
+# فلاش وهمي بنفس مسار شاشات السيارة الصينية
+adb shell setenforce 0
+U=/mnt/usb_storage/USB_DISK0/udisk0
+adb shell mkdir -p $U
+adb shell mount -t tmpfs -o mode=0777,size=600m tmpfs $U
+adb shell chmod 755 /mnt/usb_storage /mnt/usb_storage/USB_DISK0
+adb shell "mkdir -p $U/Songs $U/Videos && echo x > $U/Songs/old_song.mp3 && chmod -R 777 $U"
+adb shell ls -laR /mnt/usb_storage | tee -a shots/log.txt
 for i in $(seq 1 20); do adb shell sm list-volumes public | grep -q " mounted" && break; sleep 2; done
 adb shell sm list-volumes all | tee -a shots/log.txt
 adb shell ls /storage | tee -a shots/log.txt
@@ -64,21 +72,29 @@ adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE
 
 # الكارت / الفلاش (يحتاج إذن أندرويد)
 tap "الرئيسية"; sleep 2
-if tap "كارت الذاكرة" || tap "فلاش USB"; then
-  shot volume_root
-  tap "مجلد جديد"; shot saf_dialog 2
-  tap "متابعة"; shot saf_system 3
-  tap "ALLOW" || tap "Allow" || tap "السماح"; sleep 3
-  shot after_allow 2
-  # مجلد جديد بعد الإذن
-  tap "مجلد جديد"; sleep 2; tap "تم"; shot sd_new_folder 3
-  # لصق الملفات المنسوخة على الكارت
-  tap "big_video.mp4" || true
+if tap "فلاش USB" || tap "كارت الذاكرة"; then
+  shot usb_root
+  tap "udisk0"; shot usb_inside
+  tap "مجلد جديد"; sleep 2; tap "تم"; shot usb_new_folder 3
+  # نقل الأغاني من الذاكرة إلى الفلاش
   tap "الرئيسية"; sleep 2; tap "ذاكرة الجهاز"; sleep 2; tap "Music"; sleep 2
-  tap "song_1.mp3" long; tap "الكل"; tap "نقل"; sleep 1
-  tap "الرئيسية"; sleep 2; tap "كارت الذاكرة" || tap "فلاش USB"; sleep 2
-  tap "لصق هنا"; shot sd_paste 6
-  adb shell ls -la /storage/*/ | tee -a shots/log.txt
+  tap "song_1.mp3" long; tap "الكل"; shot music_all 2
+  tap "نقل"; sleep 1
+  tap "الرئيسية"; sleep 2; tap "فلاش USB"; sleep 2; tap "udisk0"; sleep 2; tap "Songs"; sleep 2
+  shot usb_paste_bar 1
+  tap "لصق هنا"; shot usb_after_move 6
+  # نسخ الفيديو الكبير للفلاش
+  tap "الرئيسية"; sleep 2; tap "ذاكرة الجهاز"; sleep 2; tap "Movies"; sleep 2; tap "Car"; sleep 2
+  tap "big_video.mp4" long; tap "نسخ"; sleep 1
+  tap "الرئيسية"; sleep 2; tap "فلاش USB"; sleep 2; tap "udisk0"; sleep 2; tap "Videos"; sleep 2
+  tap "لصق هنا"; shot usb_video_progress 0.5
+  shot usb_video_done 12
+  # حذف من الفلاش
+  tap "big_video.mp4" long; tap "حذف"; shot delete_confirm 2
+  tap "حذف"; shot after_delete 4
+  adb shell ls -laR /mnt/usb_storage | tee -a shots/log.txt
+  echo "--- internal Music after move:" | tee -a shots/log.txt
+  adb shell ls -la /sdcard/Music | tee -a shots/log.txt
 fi
 
 tap "التطبيقات"; shot back_to_apps 3
