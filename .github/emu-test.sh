@@ -57,7 +57,7 @@ PY
 adb logcat -c
 adb shell am start -n $PKG/.MainActivity
 shot apps 7
-tap "مدير الملفات"; shot files_root 4
+tap "الملفات"; shot files_root 4
 tap "ذاكرة الجهاز"; shot internal
 tap "Movies"; sleep 2; tap "Car"; shot car_folder
 tap "big_video.mp4" long; shot selected 2

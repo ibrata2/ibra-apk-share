@@ -1,0 +1,29 @@
+name: IbraAPKShare
+options:
+  bundleIdPrefix: com.ibraprogram
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.2.0"
+    CURRENT_PROJECT_VERSION: "3"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ENABLE_BITCODE: "NO"
+targets:
+  IbraAPKShare:
+    type: application
+    platform: iOS
+    sources:
+      - path: IbraAPKShare
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ibraprogram.apkshare
+        PRODUCT_NAME: IbraAPKShare
+        INFOPLIST_FILE: IbraAPKShare/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"

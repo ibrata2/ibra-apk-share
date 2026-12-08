@@ -2,7 +2,7 @@ name: Build APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, dev ]
     tags: [ 'v*' ]
   workflow_dispatch:
 
@@ -55,3 +55,82 @@ jobs:
             - إرسال APK عبر البلوتوث
             - حفظ APK في Download/Ibra APK Share
             برمجة وتطوير ابراهيم الخزرجي
+
+  ios:
+    runs-on: macos-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build unsigned IPA
+        working-directory: ios
+        run: |
+          xcodegen generate
+          VER=$(grep -m1 versionName ../app/build.gradle | sed -E 's/.*"(.*)".*/\1/')
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          xcodebuild -project IbraAPKShare.xcodeproj -target IbraAPKShare -configuration Release -sdk iphoneos \
+            MARKETING_VERSION=$VER CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1
+          RC=$?
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" build.log | head -60
+          [ $RC -eq 0 ] || exit $RC
+          mkdir -p Payload out
+          cp -R build/Release-iphoneos/IbraAPKShare.app Payload/
+          zip -qry "out/Ibra-APK-Share-v${VER}.ipa" Payload
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ibra-APK-Share-iOS
+          path: ios/out/*.ipa
+
+      - name: Simulator test + screenshots
+        if: github.ref == 'refs/heads/dev'
+        working-directory: ios
+        run: |
+          set +e
+          xcodebuild -project IbraAPKShare.xcodeproj -target IbraAPKShare -configuration Release -sdk iphonesimulator \
+            CODE_SIGNING_ALLOWED=NO build > sim.log 2>&1 || { grep -E "error:" sim.log | head -40; exit 1; }
+          APP=build/Release-iphonesimulator/IbraAPKShare.app
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import sys,json;d=json.load(sys.stdin)['devices'];print([x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot $UDID; sleep 20
+          xcrun simctl status_bar $UDID override --time 9:41 --batteryLevel 100 --cellularBars 4 2>/dev/null
+          xcrun simctl install $UDID $APP
+          mkdir -p ../shots-ios
+          python3 ../.github/ios-mock.py &
+          sleep 2
+          shot(){ sleep ${2:-6}; xcrun simctl io $UDID screenshot ../shots-ios/$1.png; }
+          run(){ xcrun simctl terminate $UDID com.ibraprogram.apkshare 2>/dev/null; xcrun simctl launch $UDID com.ibraprogram.apkshare "$@"; }
+          run -startTab 0; shot 01_wifi_connect
+          run -startTab 0 -autoHost 127.0.0.1:8080 -autoPin 4321; shot 02_wifi_connected 8
+          run -startTab 1; shot 03_cloud
+          # رمز حقيقي على السحابة لاختبار الاستلام
+          CODE=$(( RANDOM % 900000 + 100000 )); BIN=ibrashare$CODE
+          head -c 1500000 /dev/urandom > /tmp/c.bin
+          curl -sS -X POST --data-binary @/tmp/c.bin -o /dev/null "https://filebin.net/$BIN/video_from_car.mp4"
+          EXP=$(( ($(date +%s) + 1200) * 1000 ))
+          printf '{"v":1,"expires":%s,"once":true,"from":"Android","names":["video_from_car.mp4"]}' $EXP > /tmp/m.json
+          curl -sS -X POST --data-binary @/tmp/m.json -o /dev/null "https://filebin.net/$BIN/ibra-meta.json"
+          run -startTab 1 -autoCode $CODE; shot 04_cloud_found 12
+          run -startTab 2; shot 05_files
+          run -startTab 3; shot 06_about
+          ls -la ../shots-ios
+
+      - name: Save iOS screenshots
+        if: github.ref == 'refs/heads/dev'
+        run: |
+          cd shots-ios
+          git init -q && git checkout -q -b ci-screens-ios
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -qm "ios screens" || true
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-screens-ios
+
+      - name: Publish IPA to release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VER }}
+          name: Ibra APK Share v${{ env.VER }}
+          files: ios/out/*.ipa
