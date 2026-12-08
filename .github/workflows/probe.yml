@@ -1,0 +1,24 @@
+name: probe cloud
+on:
+  push:
+    branches: [ probe ]
+jobs:
+  p:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash {0}
+        run: |
+          UA='IbraApkShare/1.2 (iOS)'
+          CODE=$(( RANDOM % 900000 + 100000 )); BIN=ibrashare$CODE
+          head -c 300000 /dev/urandom > c.bin
+          curl -sS -X POST --data-binary @c.bin -o /dev/null -w "up %{http_code}\n" "https://filebin.net/$BIN/video_from_car.mp4"
+          printf '{"v":1,"expires":9999999999999,"once":true,"from":"Android","names":["video_from_car.mp4"]}' > m.json
+          curl -sS -X POST --data-binary @m.json -o /dev/null -w "meta %{http_code}\n" "https://filebin.net/$BIN/ibra-meta.json"
+          echo "--- listing"; curl -sS -A "$UA" -H "Accept: application/json" "https://filebin.net/$BIN" | python3 -c "import sys,json;j=json.load(sys.stdin);print([(f['filename'],f['bytes'],f.get('content-type')) for f in j['files']])"
+          echo "--- meta get"; curl -sS -L -A "$UA" -D h.txt -o mb "https://filebin.net/$BIN/ibra-meta.json" -w "%{http_code} %{size_download} %{url_effective}\n"; grep -iE "^HTTP|location|content-type" h.txt; head -c 300 mb; echo
+          echo "--- meta get accept json"; curl -sS -L -A "$UA" -H "Accept: application/json" -o mb2 "https://filebin.net/$BIN/ibra-meta.json" -w "%{http_code} %{size_download}\n"; head -c 300 mb2; echo
+          echo "--- meta get accept */*"; curl -sS -L -A "$UA" -H "Accept: */*" -o mb3 "https://filebin.net/$BIN/ibra-meta.json" -w "%{http_code} %{size_download}\n"; head -c 200 mb3; echo
+          curl -sS -X DELETE -o /dev/null "https://filebin.net/$BIN"
