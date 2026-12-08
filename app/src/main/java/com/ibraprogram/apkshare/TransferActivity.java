@@ -103,7 +103,8 @@ public class TransferActivity extends Activity {
         trBar = findViewById(R.id.trBar);
 
         // شاشة عريضة (السيارة): البطاقتين جنب بعض
-        if (getResources().getConfiguration().screenWidthDp >= 720) {
+        android.content.res.Configuration cfg = getResources().getConfiguration();
+        if (cfg.screenWidthDp >= 600 && cfg.screenWidthDp > cfg.screenHeightDp) {
             LinearLayout cards = findViewById(R.id.cards);
             cards.setOrientation(LinearLayout.HORIZONTAL);
             for (int id : new int[]{R.id.cardWifi, R.id.cardCloud}) {
