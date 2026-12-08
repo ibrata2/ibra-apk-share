@@ -67,6 +67,10 @@ public class TransferActivity extends Activity {
     private LinearLayout sendsList;
     private volatile boolean cancelled;
     private String shownAddr;
+    private String wifiState = "";
+    private String sendsSig = null;
+    private final List<TextView> leftViews = new ArrayList<>();
+    private final List<CloudSends.Send> shownSends = new ArrayList<>();
 
     private final Runnable tick = new Runnable() {
         @Override
@@ -246,6 +250,9 @@ public class TransferActivity extends Activity {
     private void refreshWifi() {
         ShareServer s = ServerService.server;
         boolean on = s != null && s.isRunning();
+        String state = on + "|" + (on ? ServerService.addressText(s) + "|" + s.pin : "") + "|" + ServerService.lastEvent + "|" + ServerService.error;
+        if (state.equals(wifiState)) return;   // لا تغيير: لا نعيد الرسم
+        wifiState = state;
         btnWifi.setText(on ? R.string.tr_stop : R.string.tr_start);
         btnWifi.setBackgroundResource(on ? R.drawable.bg_btn_red : R.drawable.bg_btn_green);
         wifiOn.setVisibility(on ? View.VISIBLE : View.GONE);
@@ -503,14 +510,38 @@ public class TransferActivity extends Activity {
                 .show();
     }
 
+    private String remaining(long expires, long now) {
+        long left = Math.max(0, (expires - now) / 1000);
+        return left >= 3600 ? String.format(java.util.Locale.ROOT, "%d:%02d:%02d", left / 3600, (left % 3600) / 60, left % 60)
+                : String.format(java.util.Locale.ROOT, "%d:%02d", left / 60, left % 60);
+    }
+
+    private String leftText(CloudSends.Send s, long now) {
+        return getString(R.string.tr_left_fmt, "\u200E" + remaining(s.expires, now) + "\u200E")
+                + (s.once ? "  •  " + getString(R.string.tr_once_short) : "") + "\n" + s.names;
+    }
+
     private void refreshSends() {
-        List<CloudSends.Send> list = CloudSends.list(this);
         long now = System.currentTimeMillis();
-        sendsList.removeAllViews();
-        int shown = 0;
-        for (final CloudSends.Send s : list) {
+        List<CloudSends.Send> active = new ArrayList<>();
+        StringBuilder sig = new StringBuilder();
+        for (CloudSends.Send s : CloudSends.list(this)) {
             if (s.expires <= now) continue;
-            shown++;
+            active.add(s);
+            sig.append(s.code).append(',');
+        }
+        if (sig.toString().equals(sendsSig)) {
+            // نفس القائمة: نحدّث العد التنازلي فقط
+            for (int i = 0; i < leftViews.size() && i < shownSends.size(); i++) {
+                leftViews.get(i).setText(leftText(shownSends.get(i), now));
+            }
+            return;
+        }
+        sendsSig = sig.toString();
+        sendsList.removeAllViews();
+        leftViews.clear();
+        shownSends.clear();
+        for (final CloudSends.Send s : active) {
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
@@ -524,22 +555,21 @@ public class TransferActivity extends Activity {
             col.setOrientation(LinearLayout.VERTICAL);
             col.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             TextView code = new TextView(this);
-            code.setText("‎" + s.code.substring(0, 3) + " " + s.code.substring(3));
+            code.setText("\u200E" + s.code.substring(0, 3) + " " + s.code.substring(3));
             code.setTextSize(26);
             code.setTypeface(Typeface.DEFAULT_BOLD);
             code.setTextColor(getResources().getColor(R.color.green));
             col.addView(code);
             TextView info = new TextView(this);
-            long left = (s.expires - now) / 1000;
-            String rem = left >= 3600 ? String.format(java.util.Locale.ROOT, "%d:%02d:%02d", left / 3600, (left % 3600) / 60, left % 60)
-                    : String.format(java.util.Locale.ROOT, "%d:%02d", left / 60, left % 60);
-            info.setText(getString(R.string.tr_left_fmt, "‎" + rem + "‎") + (s.once ? "  •  " + getString(R.string.tr_once_short) : "") + "\n" + s.names);
+            info.setText(leftText(s, now));
             info.setTextColor(getResources().getColor(R.color.muted));
             info.setTextSize(13);
             info.setMaxLines(2);
             info.setEllipsize(android.text.TextUtils.TruncateAt.END);
             col.addView(info);
             row.addView(col);
+            leftViews.add(info);
+            shownSends.add(s);
 
             TextView del = new TextView(this);
             del.setText(R.string.fm_delete);
@@ -557,7 +587,7 @@ public class TransferActivity extends Activity {
             row.addView(del);
             sendsList.addView(row);
         }
-        sendsTitle.setVisibility(shown > 0 ? View.VISIBLE : View.GONE);
+        sendsTitle.setVisibility(active.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     private void deleteSend(final String code) {

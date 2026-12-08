@@ -25,7 +25,7 @@ public final class CloudClient {
 
     public static final String HOST = "https://filebin.net/";
     public static final String META = "ibra-meta.json";
-    private static final String UA = "IbraApkShare/1.2 (Android)";
+    private static final String UA = "IbraApkShare/1.2 curl/8.5.0";
     private static final SecureRandom RND = new SecureRandom();
 
     public interface Progress {
@@ -71,6 +71,8 @@ public final class CloudClient {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setRequestMethod(method);
         c.setRequestProperty("User-Agent", UA);
+        // بدونه filebin يرجع صفحة تحذير HTML بدل الملف
+        c.setRequestProperty("Cookie", "verified=2024-05-24");
         c.setConnectTimeout(20000);
         c.setReadTimeout(60000);
         c.setInstanceFollowRedirects(true);

@@ -237,7 +237,7 @@ enum CloudError: LocalizedError {
 enum Cloud {
     static let host = "https://filebin.net/"
     static let meta = "ibra-meta.json"
-    static let ua = "IbraApkShare/1.2 (iOS)"
+    static let ua = "IbraApkShare/1.2 curl/8.5.0"
 
     static func bin(_ code: String) -> String { "ibrashare" + code }
 
@@ -251,6 +251,9 @@ enum Cloud {
         var r = URLRequest(url: URL(string: host + path)!)
         r.httpMethod = method
         r.setValue(ua, forHTTPHeaderField: "User-Agent")
+        // بدونه filebin يرجع صفحة تحذير HTML بدل الملف
+        r.httpShouldHandleCookies = false
+        r.setValue("verified=2024-05-24", forHTTPHeaderField: "Cookie")
         return r
     }
 
