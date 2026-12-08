@@ -31,13 +31,32 @@ public class ApkProvider extends ContentProvider {
                 .build();
     }
 
+    /** رابط لأي ملف في التخزين (لفتحه من مدير الملفات). */
+    public static Uri fileUri(Context c, File f) {
+        Uri.Builder b = new Uri.Builder().scheme("content").authority(authority(c)).appendPath("file");
+        for (String part : f.getAbsolutePath().split("/")) {
+            if (!part.isEmpty()) b.appendPath(part);
+        }
+        return b.build();
+    }
+
     private File fileFor(Uri uri) {
-        String name = uri.getLastPathSegment();
-        if (name == null || name.contains("/") || name.contains("..")) return null;
+        java.util.List<String> seg = uri.getPathSegments();
+        if (seg == null || seg.size() < 2) return null;
+        for (String s : seg) if (s.equals("..")) return null;
         Context c = getContext();
         if (c == null) return null;
-        File f = new File(ApkUtils.shareDir(c), name);
-        return f.exists() ? f : null;
+        File f;
+        if ("share".equals(seg.get(0)) && seg.size() == 2) {
+            f = new File(ApkUtils.shareDir(c), seg.get(1));
+        } else if ("file".equals(seg.get(0))) {
+            StringBuilder p = new StringBuilder();
+            for (int i = 1; i < seg.size(); i++) p.append('/').append(seg.get(i));
+            f = new File(p.toString());
+        } else {
+            return null;
+        }
+        return f.isFile() ? f : null;
     }
 
     @Override
@@ -65,7 +84,7 @@ public class ApkProvider extends ContentProvider {
     @Override
     public String getType(Uri uri) {
         String name = uri.getLastPathSegment();
-        return ApkUtils.mimeFor(name == null ? "" : name);
+        return FileManagerActivity.mimeOf(name == null ? "" : name);
     }
 
     @Override

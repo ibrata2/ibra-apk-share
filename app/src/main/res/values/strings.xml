@@ -58,4 +58,77 @@
     <string name="about_tiktok">🎵 تيك توك ibraprogram</string>
     <string name="about_share_self">📤 شارك Ibra APK Share مع أصدقائك</string>
     <string name="version_fmt">الإصدار %s</string>
+
+    <!-- التبويبات -->
+    <string name="tab_apps">التطبيقات</string>
+    <string name="tab_files">مدير الملفات</string>
+
+    <!-- مدير الملفات -->
+    <string name="fm_title">مدير الملفات</string>
+    <string name="fm_internal">ذاكرة الجهاز</string>
+    <string name="fm_usb">فلاش USB</string>
+    <string name="fm_sd">كارت الذاكرة</string>
+    <string name="fm_downloads">التنزيلات</string>
+    <string name="fm_free_fmt">متاح %1$s من %2$s</string>
+    <string name="fm_folder">مجلد</string>
+    <string name="fm_empty">المجلد فارغ</string>
+    <string name="fm_loading">جارٍ القراءة…</string>
+    <string name="fm_up">رجوع</string>
+    <string name="fm_home">الرئيسية</string>
+    <string name="fm_new_folder">مجلد جديد</string>
+    <string name="fm_select">تحديد</string>
+    <string name="fm_refresh">تحديث</string>
+    <string name="fm_copy">نسخ</string>
+    <string name="fm_cut">نقل</string>
+    <string name="fm_delete">حذف</string>
+    <string name="fm_rename">تسمية</string>
+    <string name="fm_select_all">الكل</string>
+    <string name="fm_cancel">إلغاء</string>
+    <string name="fm_paste">لصق هنا</string>
+    <string name="fm_paste_pick">افتح مجلداً للصق</string>
+    <string name="fm_clip_copy_fmt">جاهز للصق: %d عنصر (نسخ)</string>
+    <string name="fm_clip_move_fmt">جاهز للنقل: %d عنصر</string>
+    <string name="fm_selected_fmt">محدد: %d</string>
+    <string name="fm_select_hint">اضغط مطولاً على أي ملف للتحديد</string>
+
+    <string name="fm_perm_title">يحتاج التطبيق صلاحية الوصول للملفات</string>
+    <string name="fm_perm_desc">حتى يعرض ذاكرة الجهاز والفلاش والكارت ويقدر ينسخ وينقل ويحذف الملفات.</string>
+    <string name="fm_perm_btn">منح الصلاحية</string>
+    <string name="fm_perm_settings">فعّل صلاحية الملفات لتطبيق Ibra APK Share من الإعدادات</string>
+
+    <string name="fm_saf_title">السماح بالكتابة على %s</string>
+    <string name="fm_saf_desc">أندرويد يطلب موافقتك مرة واحدة فقط للكتابة على %1$s.\n\nفي الشاشة التالية اختر «%1$s» نفسه (الجذر الرئيسي وليس مجلداً داخله) ثم اضغط «تحديد» أو «السماح».</string>
+    <string name="fm_continue">متابعة</string>
+    <string name="fm_saf_wrong">اخترت مكاناً غير %s، حاول مرة أخرى واختر الجذر الرئيسي</string>
+    <string name="fm_saf_ok">تم السماح ✅</string>
+    <string name="fm_readonly">هذا المكان للقراءة فقط</string>
+
+    <string name="fm_copying">جارٍ النسخ…</string>
+    <string name="fm_moving">جارٍ النقل…</string>
+    <string name="fm_deleting">جارٍ الحذف…</string>
+    <string name="fm_progress_fmt">%1$d٪   •   %2$s من %3$s</string>
+    <string name="fm_files_fmt">ملف %1$d من %2$d</string>
+    <string name="fm_done_copy">تم النسخ ✅</string>
+    <string name="fm_done_move">تم النقل ✅</string>
+    <string name="fm_done_delete">تم الحذف ✅</string>
+    <string name="fm_cancelled">تم الإلغاء</string>
+    <string name="fm_done_errors_fmt">انتهى مع %1$d خطأ\n%2$s</string>
+
+    <string name="fm_conflict_title">توجد عناصر بنفس الاسم</string>
+    <string name="fm_conflict_msg">%d عنصر موجود مسبقاً في هذا المجلد. ماذا تريد؟</string>
+    <string name="fm_keep_both">الاحتفاظ بالاثنين</string>
+    <string name="fm_replace">استبدال</string>
+    <string name="fm_skip">تخطي</string>
+
+    <string name="fm_delete_title">حذف %d عنصر؟</string>
+    <string name="fm_delete_msg">لا يمكن التراجع عن الحذف.</string>
+    <string name="fm_rename_title">إعادة تسمية</string>
+    <string name="fm_new_folder_title">مجلد جديد</string>
+    <string name="fm_name_hint">الاسم</string>
+    <string name="fm_name_exists">يوجد عنصر بهذا الاسم</string>
+    <string name="fm_name_invalid">اسم غير صالح</string>
+    <string name="fm_done_btn">تم</string>
+    <string name="fm_into_itself">لا يمكن النسخ أو النقل داخل نفس المجلد</string>
+    <string name="fm_no_app">لا يوجد تطبيق لفتح هذا الملف</string>
+    <string name="fm_failed_fmt">فشلت العملية: %s</string>
 </resources>

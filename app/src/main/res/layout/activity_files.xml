@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingTop="10dp">
+
+        <include layout="@layout/view_tabs" />
+
+        <!-- شريط المسار والأزرار -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:paddingBottom="6dp">
+
+            <ImageButton
+                android:id="@+id/btnUp"
+                style="@style/FmTopBtn"
+                android:contentDescription="@string/fm_up"
+                android:src="@drawable/ic_up" />
+
+            <ImageButton
+                android:id="@+id/btnHome"
+                style="@style/FmTopBtn"
+                android:contentDescription="@string/fm_home"
+                android:src="@drawable/ic_home" />
+
+            <TextView
+                android:id="@+id/pathText"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_search"
+                android:ellipsize="start"
+                android:gravity="center_vertical|start"
+                android:maxLines="1"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnNewFolder"
+                style="@style/FmTopBtn"
+                android:contentDescription="@string/fm_new_folder"
+                android:src="@drawable/ic_new_folder" />
+
+            <ImageButton
+                android:id="@+id/btnSelect"
+                style="@style/FmTopBtn"
+                android:contentDescription="@string/fm_select"
+                android:src="@drawable/ic_check_multi" />
+
+            <ImageButton
+                android:id="@+id/btnRefresh"
+                style="@style/FmTopBtn"
+                android:contentDescription="@string/fm_refresh"
+                android:src="@drawable/ic_refresh" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <GridView
+                android:id="@+id/grid"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:columnWidth="310dp"
+                android:fastScrollEnabled="true"
+                android:listSelector="@android:color/transparent"
+                android:numColumns="auto_fit"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="8dp"
+                android:scrollbarStyle="outsideOverlay"
+                android:stretchMode="columnWidth" />
+
+            <TextView
+                android:id="@+id/emptyText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:textColor="@color/muted"
+                android:textSize="17sp"
+                android:visibility="gone" />
+
+            <!-- طلب الصلاحية -->
+            <LinearLayout
+                android:id="@+id/permPanel"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/bg"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_lock" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="@string/fm_perm_title"
+                    android:textColor="@color/text"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="@string/fm_perm_desc"
+                    android:textColor="@color/muted"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/btnGrant"
+                    android:layout_width="wrap_content"
+                    android:layout_height="64dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/bg_btn_green"
+                    android:gravity="center"
+                    android:paddingStart="40dp"
+                    android:paddingEnd="40dp"
+                    android:text="@string/fm_perm_btn"
+                    android:textColor="#FFFFFF"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- شريط التحديد -->
+        <LinearLayout
+            android:id="@+id/selBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/surface"
+            android:orientation="vertical"
+            android:paddingStart="6dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="8dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/selCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="8dp"
+                android:paddingBottom="6dp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/bCopy"
+                    style="@style/FmBarBtn"
+                    android:background="@drawable/bg_btn_blue"
+                    android:drawableTop="@drawable/ic_copy"
+                    android:text="@string/fm_copy" />
+
+                <TextView
+                    android:id="@+id/bCut"
+                    style="@style/FmBarBtn"
+                    android:background="@drawable/bg_btn_purple"
+                    android:drawableTop="@drawable/ic_cut"
+                    android:text="@string/fm_cut" />
+
+                <TextView
+                    android:id="@+id/bDelete"
+                    style="@style/FmBarBtn"
+                    android:background="@drawable/bg_btn_red"
+                    android:drawableTop="@drawable/ic_delete"
+                    android:text="@string/fm_delete" />
+
+                <TextView
+                    android:id="@+id/bRename"
+                    style="@style/FmBarBtn"
+                    android:drawableTop="@drawable/ic_edit"
+                    android:text="@string/fm_rename" />
+
+                <TextView
+                    android:id="@+id/bAll"
+                    style="@style/FmBarBtn"
+                    android:drawableTop="@drawable/ic_select_all"
+                    android:text="@string/fm_select_all" />
+
+                <TextView
+                    android:id="@+id/bClose"
+                    style="@style/FmBarBtn"
+                    android:drawableTop="@drawable/ic_close"
+                    android:text="@string/fm_cancel" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- شريط اللصق -->
+        <LinearLayout
+            android:id="@+id/pasteBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/surface"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="8dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/clipText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:maxLines="2"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/bPaste"
+                android:layout_width="wrap_content"
+                android:layout_height="66dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_btn_green"
+                android:drawableStart="@drawable/ic_paste"
+                android:drawablePadding="8dp"
+                android:gravity="center"
+                android:paddingStart="26dp"
+                android:paddingEnd="26dp"
+                android:text="@string/fm_paste"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/bClipCancel"
+                android:layout_width="wrap_content"
+                android:layout_height="66dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_btn_ghost"
+                android:drawableStart="@drawable/ic_close"
+                android:drawablePadding="6dp"
+                android:gravity="center"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:text="@string/fm_cancel"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- نافذة التقدم -->
+    <FrameLayout
+        android:id="@+id/jobOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/overlay"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="28dp"
+            android:layout_marginEnd="28dp"
+            android:background="@drawable/bg_progress_card"
+            android:maxWidth="560dp"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:id="@+id/jobTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/jobFile"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:ellipsize="middle"
+                android:maxLines="1"
+                android:textAlignment="viewStart"
+                android:textColor="@color/blue_light"
+                android:textSize="15sp" />
+
+            <ProgressBar
+                android:id="@+id/jobBar"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="16dp"
+                android:layout_marginTop="16dp"
+                android:max="1000"
+                android:progressDrawable="@drawable/progress_green" />
+
+            <TextView
+                android:id="@+id/jobPct"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/jobCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/muted"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/jobCancel"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_btn_red"
+                android:gravity="center"
+                android:text="@string/fm_cancel"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

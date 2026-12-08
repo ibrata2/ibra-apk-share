@@ -45,4 +45,31 @@
         <item name="android:paddingTop">4dp</item>
         <item name="android:textAllCaps">false</item>
     </style>
+
+    <!-- أزرار كبيرة لشاشة السيارة -->
+    <style name="FmBarBtn">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">66dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">3dp</item>
+        <item name="android:layout_marginEnd">3dp</item>
+        <item name="android:background">@drawable/bg_btn_ghost</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:drawablePadding">2dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="FmTopBtn">
+        <item name="android:layout_width">60dp</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_marginStart">3dp</item>
+        <item name="android:layout_marginEnd">3dp</item>
+        <item name="android:background">@drawable/bg_btn_ghost</item>
+        <item name="android:scaleType">center</item>
+    </style>
 </resources>

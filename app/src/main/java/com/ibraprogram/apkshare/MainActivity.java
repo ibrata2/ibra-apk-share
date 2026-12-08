@@ -73,6 +73,12 @@ public class MainActivity extends Activity implements AppAdapter.Listener {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         prefs = getSharedPreferences("ibra_apk_share", MODE_PRIVATE);
+        setupTabs(this, false);
+        // افتح آخر قسم استُخدم (مفيد لشاشة السيارة)
+        if (savedInstanceState == null && "files".equals(prefs.getString("tab", "apps"))) {
+            startActivity(new Intent(this, FileManagerActivity.class));
+            overridePendingTransition(0, 0);
+        }
 
         ListView list = findViewById(R.id.list);
         search = findViewById(R.id.search);
@@ -188,6 +194,40 @@ public class MainActivity extends Activity implements AppAdapter.Listener {
             });
         }
         loadApps();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        prefs.edit().putString("tab", "apps").apply();
+    }
+
+    /** شريط التبويبات المشترك: التطبيقات | مدير الملفات. */
+    public static void setupTabs(final Activity a, final boolean filesActive) {
+        TextView apps = a.findViewById(R.id.tabApps);
+        TextView files = a.findViewById(R.id.tabFiles);
+        apps.setBackgroundResource(filesActive ? R.drawable.bg_tab_off : R.drawable.bg_tab_on);
+        files.setBackgroundResource(filesActive ? R.drawable.bg_tab_on : R.drawable.bg_tab_off);
+        apps.setAlpha(filesActive ? 0.75f : 1f);
+        files.setAlpha(filesActive ? 1f : 0.75f);
+        apps.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (filesActive) {
+                    a.finish();
+                    a.overridePendingTransition(0, 0);
+                }
+            }
+        });
+        files.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (!filesActive) {
+                    a.startActivity(new Intent(a, FileManagerActivity.class));
+                    a.overridePendingTransition(0, 0);
+                }
+            }
+        });
     }
 
     @Override

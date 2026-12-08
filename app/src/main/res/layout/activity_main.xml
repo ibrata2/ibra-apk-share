@@ -67,6 +67,8 @@
                 android:src="@drawable/ic_more" />
         </LinearLayout>
 
+        <include layout="@layout/view_tabs" />
+
         <!-- البحث -->
         <LinearLayout
             android:layout_width="match_parent"
