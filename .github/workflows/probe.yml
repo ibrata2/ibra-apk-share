@@ -6,7 +6,7 @@ jobs:
   p:
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - shell: bash {0}
@@ -18,7 +18,14 @@ jobs:
           printf '{"v":1,"expires":9999999999999,"once":true,"from":"Android","names":["video_from_car.mp4"]}' > m.json
           curl -sS -X POST --data-binary @m.json -o /dev/null -w "meta %{http_code}\n" "https://filebin.net/$BIN/ibra-meta.json"
           echo "--- listing"; curl -sS -A "$UA" -H "Accept: application/json" "https://filebin.net/$BIN" | python3 -c "import sys,json;j=json.load(sys.stdin);print([(f['filename'],f['bytes'],f.get('content-type')) for f in j['files']])"
-          echo "--- meta get"; curl -sS -L -A "$UA" -D h.txt -o mb "https://filebin.net/$BIN/ibra-meta.json" -w "%{http_code} %{size_download} %{url_effective}\n"; grep -iE "^HTTP|location|content-type" h.txt; head -c 300 mb; echo
-          echo "--- meta get accept json"; curl -sS -L -A "$UA" -H "Accept: application/json" -o mb2 "https://filebin.net/$BIN/ibra-meta.json" -w "%{http_code} %{size_download}\n"; head -c 300 mb2; echo
-          echo "--- meta get accept */*"; curl -sS -L -A "$UA" -H "Accept: */*" -o mb3 "https://filebin.net/$BIN/ibra-meta.json" -w "%{http_code} %{size_download}\n"; head -c 200 mb3; echo
+          t(){ curl -sS -L -A "$1" ${2:+-b "$2"} -o mb "https://filebin.net/$BIN/ibra-meta.json" -w "%{http_code} %{size_download} "; head -c 40 mb | tr '\n' ' '; echo " <= UA=[$1] cookie=[$2]"; }
+          t 'IbraApkShare/1.2 (iOS)' 'verified=2024-05-24'
+          t 'IbraApkShare/1.2 (Android)' 'verified=2024-05-24'
+          t 'curl/8.5.0'
+          t 'curl/8.5.0 IbraApkShare/1.2'
+          t 'IbraApkShare/1.2 curl/8.5.0'
+          t 'Wget/1.21'
+          t 'Dalvik/2.1.0 (Linux; U; Android 8.1.0)'
+          t 'IbraApkShare/1.2 CFNetwork/1490 Darwin/23.2.0'
+          echo "--- big file with cookie + app UA"; curl -sS -L -A 'IbraApkShare/1.2 (iOS)' -b 'verified=2024-05-24' -o big "https://filebin.net/$BIN/video_from_car.mp4" -w "%{http_code} %{size_download}\n"; cmp c.bin big && echo SAME
           curl -sS -X DELETE -o /dev/null "https://filebin.net/$BIN"
