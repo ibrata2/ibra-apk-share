@@ -46,6 +46,11 @@ import java.util.concurrent.Executors;
 /** مدير ملفات بأزرار كبيرة يناسب شاشة السيارة. */
 public class FileManagerActivity extends Activity implements FileJob.Callback {
 
+    public static final String EXTRA_PICK = "pick";      // اختيار ملفات للإرسال
+    public static final String EXTRA_RESULT = "paths";
+    public static final String EXTRA_PATH = "path";      // فتح مجلد محدد
+    public static final String EXTRA_OPEN = "open";      // فتح ملف مباشرة
+
     private static final int REQ_PERM = 51;
     private static final int REQ_TREE = 52;
 
@@ -65,6 +70,7 @@ public class FileManagerActivity extends Activity implements FileJob.Callback {
     private ProgressBar jobBar;
 
     private File current; // null = الصفحة الرئيسية
+    private boolean pickMode;
     private int loadSeq;
     private FileJob job;
 
@@ -92,7 +98,9 @@ public class FileManagerActivity extends Activity implements FileJob.Callback {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_files);
-        MainActivity.setupTabs(this, true);
+        pickMode = getIntent().getBooleanExtra(EXTRA_PICK, false);
+        if (pickMode) findViewById(R.id.tabsBar).setVisibility(View.GONE);
+        else MainActivity.setupTabs(this, 1);
 
         grid = findViewById(R.id.grid);
         pathText = findViewById(R.id.pathText);
@@ -177,7 +185,8 @@ public class FileManagerActivity extends Activity implements FileJob.Callback {
         click(R.id.bCopy, new Runnable() {
             @Override
             public void run() {
-                toClip(false);
+                if (pickMode) finishPick();
+                else toClip(false);
             }
         });
         click(R.id.bCut, new Runnable() {
@@ -208,6 +217,11 @@ public class FileManagerActivity extends Activity implements FileJob.Callback {
         click(R.id.bClose, new Runnable() {
             @Override
             public void run() {
+                if (pickMode) {
+                    setResult(RESULT_CANCELED);
+                    finish();
+                    return;
+                }
                 adapter.setSelectionMode(false);
                 updateBars();
             }
@@ -235,6 +249,27 @@ public class FileManagerActivity extends Activity implements FileJob.Callback {
         if (savedInstanceState != null) {
             String p = savedInstanceState.getString("dir");
             if (p != null) current = new File(p);
+        } else if (getIntent().hasExtra(EXTRA_PATH)) {
+            current = new File(getIntent().getStringExtra(EXTRA_PATH));
+        } else if (getIntent().hasExtra(EXTRA_OPEN)) {
+            final File f = new File(getIntent().getStringExtra(EXTRA_OPEN));
+            current = f.getParentFile();
+            ui.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    openFile(f);
+                }
+            }, 400);
+        }
+        if (pickMode) {
+            TextView send = findViewById(R.id.bCopy);
+            send.setText(R.string.fm_pick_send);
+            send.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.ic_cloud, 0, 0);
+            findViewById(R.id.bCut).setVisibility(View.GONE);
+            findViewById(R.id.bDelete).setVisibility(View.GONE);
+            findViewById(R.id.bRename).setVisibility(View.GONE);
+            findViewById(R.id.btnNewFolder).setVisibility(View.GONE);
+            findViewById(R.id.btnSelect).setVisibility(View.GONE);
         }
 
         IntentFilter f = new IntentFilter();
@@ -247,10 +282,22 @@ public class FileManagerActivity extends Activity implements FileJob.Callback {
         registerReceiver(mountReceiver, f);
     }
 
+    private void finishPick() {
+        List<File> sel = adapter.getSelected();
+        ArrayList<String> paths = new ArrayList<>();
+        for (File f : sel) if (f.isFile()) paths.add(f.getAbsolutePath());
+        if (paths.isEmpty()) {
+            toast(getString(R.string.tr_files_only));
+            return;
+        }
+        setResult(RESULT_OK, new Intent().putExtra(EXTRA_RESULT, paths.toArray(new String[0])));
+        finish();
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
-        getSharedPreferences("ibra_apk_share", MODE_PRIVATE).edit().putString("tab", "files").apply();
+        if (!pickMode) getSharedPreferences("ibra_apk_share", MODE_PRIVATE).edit().putString("tab", "files").apply();
         if (Storage.hasAccess(this)) {
             permPanel.setVisibility(View.GONE);
             if (job == null) load();
@@ -550,15 +597,17 @@ public class FileManagerActivity extends Activity implements FileJob.Callback {
     }
 
     private void updateBars() {
+        if (pickMode && current != null && !adapter.isSelectionMode()) adapter.setSelectionMode(true);
+        if (pickMode && current == null && adapter.isSelectionMode()) adapter.setSelectionMode(false);
         boolean sel = adapter.isSelectionMode();
         selBar.setVisibility(sel ? View.VISIBLE : View.GONE);
         if (sel) {
             int n = adapter.selectedCount();
-            selCount.setText(n == 0 ? getString(R.string.fm_select_hint) : getString(R.string.fm_selected_fmt, n));
+            selCount.setText(n == 0 ? getString(pickMode ? R.string.fm_pick_hint : R.string.fm_select_hint) : getString(R.string.fm_selected_fmt, n));
             bRename.setEnabled(n == 1);
             bRename.setAlpha(n == 1 ? 1f : 0.4f);
         }
-        boolean showClip = !sel && !clip.isEmpty();
+        boolean showClip = !sel && !clip.isEmpty() && !pickMode;
         pasteBar.setVisibility(showClip ? View.VISIBLE : View.GONE);
         if (showClip) {
             clipText.setText(getString(clipMove ? R.string.fm_clip_move_fmt : R.string.fm_clip_copy_fmt, clip.size()));
@@ -586,6 +635,12 @@ public class FileManagerActivity extends Activity implements FileJob.Callback {
     }
 
     private void onEntryClick(FileAdapter.Entry e) {
+        if (pickMode && e.dir) {
+            adapter.setSelectionMode(false);
+            current = e.file;
+            load();
+            return;
+        }
         if (adapter.isSelectionMode() && e.volume == null && e.shortcutIcon == 0) {
             adapter.toggle(e);
             updateBars();

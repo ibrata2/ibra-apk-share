@@ -97,6 +97,76 @@ if tap "فلاش USB" || tap "كارت الذاكرة"; then
   adb shell ls -la /sdcard/Music | tee -a shots/log.txt
 fi
 
+# ===================== النقل =====================
+textof(){
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+  python3 - "$1" <<'PY'
+import re,sys
+s=open('/tmp/ui.xml',encoding='utf-8').read()
+for n in re.findall(r'<node [^>]*>', s):
+    if 'resource-id="'+sys.argv[1]+'"' in n:
+        print(re.search(r' text="([^"]*)"',n).group(1)); break
+PY
+}
+tap "نقل الملفات"; shot transfer_tab 3
+tap "تشغيل الاستقبال"; shot wifi_on 4
+PIN=$(textof com.ibraprogram.apkshare:id/pinText); ADDR=$(textof com.ibraprogram.apkshare:id/addrText)
+log "server addr=$ADDR pin=$PIN"
+PORT=${ADDR##*:}; [ -z "$PORT" ] && PORT=8080
+adb forward tcp:18080 tcp:$PORT
+B=http://127.0.0.1:18080
+{
+  echo "--- hello"; curl -sS -m 10 $B/api/hello; echo
+  echo "--- wrong pin"; curl -sS -m 10 "$B/api/info?pin=0000"; echo
+  echo "--- info"; curl -sS -m 10 "$B/api/info?pin=$PIN"; echo
+  echo "--- list"; curl -sS -m 10 "$B/api/list?pin=$PIN&path=/storage/emulated/0/Download" | head -c 600; echo
+  head -c 5000000 /dev/urandom > /tmp/up.bin
+  echo "--- upload"; curl -sS -m 60 -T /tmp/up.bin "$B/api/up?pin=$PIN&name=from_iphone.mov"; echo
+  echo "--- download back"; curl -sS -m 60 -o /tmp/back.bin "$B/api/dl?pin=$PIN&path=/storage/emulated/0/Download/Ibra%20APK%20Share/Received/from_iphone.mov" -w "%{http_code} %{size_download}\n"; cmp /tmp/up.bin /tmp/back.bin && echo "ROUNDTRIP SAME"
+  echo "--- apps"; curl -sS -m 20 "$B/api/apps?pin=$PIN" | head -c 400; echo
+  echo "--- apk"; curl -sS -m 60 -o /tmp/a.apk "$B/api/apk?pin=$PIN&pkg=com.ibraprogram.apkshare" -w "%{http_code} %{size_download}\n"; unzip -l /tmp/a.apk | tail -1
+  echo "--- page"; curl -sS -m 10 $B/ | head -c 200; echo
+} 2>&1 | tee -a shots/log.txt
+# صفحة المتصفح كما يشوفها الآيفون
+for C in google-chrome chromium chromium-browser; do command -v $C >/dev/null && CH=$C && break; done
+if [ -n "$CH" ]; then
+  $CH --headless=new --disable-gpu --no-sandbox --hide-scrollbars --window-size=390,844 --force-device-scale-factor=2 --virtual-time-budget=6000 --screenshot=shots/web_files.png "$B/#pin=$PIN" 2>/dev/null
+  log "web screenshot via $CH"
+fi
+adb shell input tap 10 300; shot wifi_after_transfer 2
+
+# ===================== السحابة =====================
+# 1) استلام: الرانر يرفع ملف برمز، والتطبيق يستلمه
+CODE=$(( RANDOM % 900000 + 100000 )); BIN=ibrashare$CODE
+head -c 2000000 /dev/urandom > /tmp/cloud.bin
+curl -sS -m 60 -X POST --data-binary @/tmp/cloud.bin -o /dev/null -w "cloud up %{http_code}\n" "https://filebin.net/$BIN/song_from_iphone.mp3" | tee -a shots/log.txt
+EXP=$(( ($(date +%s) + 1200) * 1000 ))
+echo "{\"v\":1,\"expires\":$EXP,\"once\":true,\"from\":\"iPhone\",\"names\":[\"song_from_iphone.mp3\"]}" > /tmp/meta.json
+curl -sS -m 60 -X POST --data-binary @/tmp/meta.json -o /dev/null -w "meta up %{http_code}\n" "https://filebin.net/$BIN/ibra-meta.json" | tee -a shots/log.txt
+tap "استلام برمز"; sleep 2; adb shell input text $CODE; shot code_entry 1
+tap "بحث"; shot code_found 6
+tap "تنزيل"; shot code_downloaded 10
+adb shell ls -la "/sdcard/Download/Ibra\ APK\ Share/Received/" | tee -a shots/log.txt
+curl -sS -m 30 -H "Accept: application/json" -o /dev/null -w "bin after once-download: %{http_code}\n" https://filebin.net/$BIN | tee -a shots/log.txt
+tap "فتح المجلد"; shot received_folder 4
+adb shell input keyevent KEYCODE_BACK; sleep 2
+
+# 2) إرسال: التطبيق يرفع والرانر يتحقق
+tap "إرسال ملفات"; sleep 3
+tap "ذاكرة الجهاز"; sleep 2; tap "Download"; sleep 2
+tap "photo.jpg"; shot pick_mode 2
+tap "إرسال"; shot send_options 2
+tap "رفع"; shot send_code 10
+SENT=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null; adb shell cat /sdcard/ui.xml | grep -oE 'text="[0-9]{3} [0-9]{3}"' | head -1 | grep -oE '[0-9]{3} [0-9]{3}' | tr -d ' ')
+log "app sent code=$SENT"
+curl -sS -m 30 -H "Accept: application/json" "https://filebin.net/ibrashare$SENT" | python3 -c "import sys,json;j=json.load(sys.stdin);print('BIN FILES',[ (f['filename'],f['bytes']) for f in j['files']])" 2>&1 | tee -a shots/log.txt
+curl -sSL -m 30 -A "curl/8" "https://filebin.net/ibrashare$SENT/ibra-meta.json" | tee -a shots/log.txt; echo
+tap "تم"; shot active_codes 2
+tap "حذف"; sleep 5
+curl -sS -m 30 -H "Accept: application/json" -o /dev/null -w "after app delete: %{http_code}\n" "https://filebin.net/ibrashare$SENT" | tee -a shots/log.txt
+tap "إيقاف"; sleep 1
+
 tap "التطبيقات"; shot back_to_apps 3
 adb logcat -d -s IbraStorage > shots/storage_log.txt
 adb logcat -d -b crash > shots/crash.txt

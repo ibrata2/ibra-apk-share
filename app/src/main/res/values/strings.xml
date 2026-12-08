@@ -61,7 +61,8 @@
 
     <!-- التبويبات -->
     <string name="tab_apps">التطبيقات</string>
-    <string name="tab_files">مدير الملفات</string>
+    <string name="tab_files">الملفات</string>
+    <string name="tab_transfer">نقل الملفات</string>
 
     <!-- مدير الملفات -->
     <string name="fm_title">مدير الملفات</string>
@@ -131,4 +132,66 @@
     <string name="fm_into_itself">لا يمكن النسخ أو النقل داخل نفس المجلد</string>
     <string name="fm_no_app">لا يوجد تطبيق لفتح هذا الملف</string>
     <string name="fm_failed_fmt">فشلت العملية: %s</string>
+
+    <string name="act_cloud_long">إرسال بالسحابة (رمز)</string>
+    <string name="fm_pick_send">إرسال</string>
+    <string name="fm_pick_hint">اختر الملفات اللي تريد ترسلها</string>
+
+    <!-- النقل -->
+    <string name="tr_wifi_title">📶 عبر الواي فاي</string>
+    <string name="tr_wifi_desc">بدون إنترنت وبدون حدود للحجم. الجهازين لازم يكونون على نفس الواي فاي أو الهوتسبوت.</string>
+    <string name="tr_start">تشغيل الاستقبال</string>
+    <string name="tr_stop">إيقاف</string>
+    <string name="tr_starting">جارٍ التشغيل…</string>
+    <string name="tr_address">العنوان</string>
+    <string name="tr_pin">الرمز</string>
+    <string name="tr_wifi_hint">بالآيفون: افتح تطبيق Ibra APK Share ← واي فاي واكتب العنوان والرمز، أو اكتب العنوان بمتصفح Safari، أو امسح الـ QR بالكاميرا. الملفات المستلمة تنحفظ في Download/Ibra APK Share/Received</string>
+    <string name="tr_no_wifi">ما اكو اتصال واي فاي أو هوتسبوت. اتصل بشبكة أو شغّل الهوتسبوت وبعدها حدّث.</string>
+    <string name="tr_no_wifi_short">بدون شبكة</string>
+    <string name="tr_received">المستلمة</string>
+    <string name="tr_channel">استقبال الملفات</string>
+    <string name="tr_notif_title">Ibra APK Share — الاستقبال شغال</string>
+    <string name="tr_notif_fmt">العنوان: %1$s   الرمز: %2$s</string>
+
+    <string name="tr_cloud_title">☁️ عبر السحابة</string>
+    <string name="tr_cloud_desc">ترفع الملفات ويطلعلك رمز من 6 أرقام. الجهاز الثاني (أندرويد أو آيفون) يكتب الرمز وينزلها. الملفات تنحذف تلقائياً بعد المدة اللي تختارها.</string>
+    <string name="tr_cloud_send">إرسال ملفات</string>
+    <string name="tr_cloud_receive">استلام برمز</string>
+    <string name="tr_active_sends">الرموز الفعالة</string>
+    <string name="tr_files_only">اختر ملفات (مو مجلدات)</string>
+    <string name="tr_send_title">إرسال بالسحابة</string>
+    <string name="tr_send_summary">%1$d ملف  •  %2$s</string>
+    <string name="tr_expire_label">يبقى الملف لمدة:</string>
+    <string name="tr_d10">10 دقائق</string>
+    <string name="tr_d20">20 دقيقة</string>
+    <string name="tr_d60">ساعة</string>
+    <string name="tr_d6h">6 ساعات</string>
+    <string name="tr_d24h">يوم كامل</string>
+    <string name="tr_once">يُحذف بعد أول تحميل</string>
+    <string name="tr_once_short">مرة واحدة</string>
+    <string name="tr_once_note">⚠️ الملفات راح تنحذف من السحابة بعد ما تنزلها.</string>
+    <string name="tr_upload">رفع</string>
+    <string name="tr_uploading">جارٍ الرفع…</string>
+    <string name="tr_downloading">جارٍ التنزيل…</string>
+    <string name="tr_checking">جارٍ البحث عن الرمز…</string>
+    <string name="tr_code_title">الرمز جاهز ✅</string>
+    <string name="tr_code_until">صالح لغاية الساعة %s</string>
+    <string name="tr_copy_code">نسخ</string>
+    <string name="tr_copied">تم نسخ الرمز</string>
+    <string name="tr_share_code_text">رمز الملفات بتطبيق Ibra APK Share: %s</string>
+    <string name="tr_left_fmt">باقي %s</string>
+    <string name="tr_enter_code">اكتب الرمز (6 أرقام)</string>
+    <string name="tr_fetch">بحث</string>
+    <string name="tr_code_6">الرمز لازم يكون 6 أرقام</string>
+    <string name="tr_not_found">ما لگينا ملفات بهذا الرمز (ممكن انحذفت أو الرمز غلط)</string>
+    <string name="tr_expired">انتهت مدة هذا الرمز وانحذفت الملفات</string>
+    <string name="tr_incomplete">الملفات بعدها دا ترتفع، حاول بعد شوية</string>
+    <string name="tr_found_fmt">لگينا %d ملف</string>
+    <string name="tr_total_fmt">الحجم الكلي: %s</string>
+    <string name="tr_download">تنزيل</string>
+    <string name="tr_net_error">مشكلة بالإنترنت: %s</string>
+    <string name="tr_received_title">تم الاستلام ✅</string>
+    <string name="tr_received_fmt">انحفظ %1$d ملف في:\nDownload/%2$s</string>
+    <string name="tr_open_folder">فتح المجلد</string>
+    <string name="tr_install">تثبيت</string>
 </resources>

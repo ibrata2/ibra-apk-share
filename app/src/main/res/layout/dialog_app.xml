@@ -70,6 +70,14 @@
             android:text="@string/act_share_long"
             android:textStyle="bold" />
 
+        <TextView
+            android:id="@+id/dCloud"
+            style="@style/ActionBtn"
+            android:background="@drawable/bg_btn_ghost"
+            android:drawableStart="@drawable/ic_cloud"
+            android:text="@string/act_cloud_long"
+            android:textStyle="bold" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

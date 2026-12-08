@@ -10,8 +10,8 @@ android {
         applicationId "com.ibraprogram.apkshare"
         minSdk 21          // Android 5.0 فما فوق (تقريباً كل الأجهزة)
         targetSdk 34
-        versionCode 2
-        versionName "1.1.0"
+        versionCode 3
+        versionName "1.2.0"
     }
 
     signingConfigs {
@@ -42,4 +42,9 @@ android {
         abortOnError false
         checkReleaseBuilds false
     }
+}
+
+dependencies {
+    // QR للعنوان والرمز (نسخة 3.3.0 تدعم أندرويد 5)
+    implementation 'com.google.zxing:core:3.3.0'
 }

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#050B1F">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="icon" href="/icon.png">
+<title>Ibra APK Share</title>
+<style>
+:root{--bg:#050B1F;--surface:#0A1636;--card:#0E1E47;--stroke:#1E3A78;--blue:#1E88FF;--blue2:#5CB3FF;--green:#4CDB3C;--text:#F2F6FF;--muted:#8EA3CF;--red:#E5484D}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px calc(10px);position:sticky;top:0;background:var(--bg);z-index:5}
+header img{width:44px;height:44px;border-radius:11px}
+header h1{font-size:19px;margin:0}
+header small{color:var(--green);font-size:13px}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px 120px}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--stroke);border-radius:14px;padding:4px;margin:4px 0 12px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:15px;padding:12px 6px;border-radius:11px;opacity:.75}
+.tabs button.on{background:linear-gradient(90deg,#1E88FF,#1257C9);opacity:1}
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:12px 14px;margin:8px 0;display:flex;align-items:center;gap:12px;cursor:pointer}
+.card:active{background:#123A7A}
+.ic{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;background:#0A1636}
+.meta{flex:1;min-width:0}
+.name{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.btn{border:0;border-radius:14px;color:#fff;font:inherit;font-weight:700;font-size:16px;padding:14px 18px;background:linear-gradient(90deg,#4CDB3C,#2E9E22)}
+.btn.blue{background:linear-gradient(90deg,#1E88FF,#1257C9)}
+.btn.ghost{background:var(--card);border:1px solid var(--stroke)}
+.btn.small{padding:10px 14px;font-size:14px}
+.path{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.path .crumb{flex:1;background:var(--surface);border:1px solid var(--stroke);border-radius:12px;padding:12px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;direction:rtl}
+.center{text-align:center}
+#login{max-width:380px;margin:40px auto;text-align:center}
+#login input{width:100%;font-size:40px;letter-spacing:12px;text-align:center;background:var(--surface);border:1px solid var(--stroke);color:var(--text);border-radius:16px;padding:14px;margin:18px 0;direction:ltr}
+.drop{border:2px dashed var(--stroke);border-radius:18px;padding:26px;text-align:center;color:var(--muted);margin:10px 0}
+.bar{height:12px;background:var(--stroke);border-radius:8px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2E9E22,#4CDB3C)}
+.up{background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:10px 12px;margin:8px 0}
+.err{color:#ff8a80}
+.dl{flex:none}
+.hidden{display:none}
+footer{color:var(--muted);text-align:center;font-size:13px;margin-top:30px}
+footer a{color:var(--blue2)}
+</style>
+</head>
+<body>
+<header>
+  <img src="/icon.png" alt="">
+  <div><h1>Ibra APK Share</h1><small id="devname">نقل الملفات عبر الواي فاي</small></div>
+</header>
+<div class="wrap">
+  <div id="login">
+    <h2>اكتب الرمز</h2>
+    <p class="sub">الرمز المكوّن من 4 أرقام الظاهر على شاشة الجهاز</p>
+    <input id="pin" inputmode="numeric" maxlength="4" autocomplete="off">
+    <button class="btn" style="width:100%" onclick="login()">دخول</button>
+    <p id="loginErr" class="err"></p>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="tabs">
+      <button id="t-files" class="on" onclick="tab('files')">📂 الملفات</button>
+      <button id="t-send" onclick="tab('send')">⬆️ إرسال للجهاز</button>
+      <button id="t-apps" onclick="tab('apps')">📱 التطبيقات</button>
+    </div>
+
+    <section id="s-files">
+      <div class="path">
+        <button class="btn ghost small" onclick="up()">⬆︎</button>
+        <button class="btn ghost small" onclick="home()">🏠</button>
+        <div class="crumb" id="crumb">الرئيسية</div>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <section id="s-send" class="hidden">
+      <p class="sub">الملفات تنحفظ في: <b id="destName">Download/Ibra APK Share/Received</b></p>
+      <label class="drop" id="drop">
+        <input type="file" id="files" multiple style="display:none" onchange="sendFiles(this.files)">
+        <div style="font-size:42px">📤</div>
+        <div style="font-size:17px;color:var(--text);font-weight:700">اختر صور أو فيديو أو ملفات</div>
+        <div>تقدر تختار أكثر من ملف</div>
+      </label>
+      <button class="btn ghost small" onclick="useCurrentDir()" id="useDirBtn">حفظ بالمجلد المفتوح بقسم الملفات</button>
+      <div id="uploads"></div>
+    </section>
+
+    <section id="s-apps" class="hidden">
+      <p class="sub">نزّل أي تطبيق مثبّت على الجهاز كملف APK</p>
+      <div id="apps"></div>
+    </section>
+
+    <footer>
+      برمجة وتطوير ابراهيم الخزرجي<br>
+      <a href="https://ibraprogram.netlify.app/" target="_blank">موقع تطبيقاتي</a> ·
+      <a href="https://t.me/ibraprogram" target="_blank">تيليكرام</a> ·
+      <a href="https://www.tiktok.com/@ibraprogram" target="_blank">تيك توك</a>
+    </footer>
+  </div>
+</div>
+<script>
+let PIN = '';
+let cur = null, volumes = [], receiveDir = '', destDir = null;
+const $ = id => document.getElementById(id);
+function fmt(b){ if(b<1024) return b+' B'; const u=['KB','MB','GB','TB']; let i=-1; do{b/=1024;i++}while(b>=1024&&i<3); return '‎'+b.toFixed(b<10?1:0)+' '+u[i]+'‎'; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function icon(n,dir){ if(dir) return '📁'; const e=n.split('.').pop().toLowerCase();
+  if(['jpg','jpeg','png','gif','webp','heic','bmp'].includes(e)) return '🖼️';
+  if(['mp4','mkv','mov','avi','3gp','webm','ts','m4v'].includes(e)) return '🎬';
+  if(['mp3','m4a','aac','wav','flac','ogg','opus'].includes(e)) return '🎵';
+  if(['apk','apks','xapk'].includes(e)) return '🤖';
+  if(['zip','rar','7z'].includes(e)) return '🗜️'; return '📄'; }
+async function api(path, params){ const q=new URLSearchParams(Object.assign({pin:PIN},params||{}));
+  const r=await fetch(path+'?'+q); if(r.status==401) throw new Error('pin'); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }
+async function login(){ PIN=$('pin').value.trim(); $('loginErr').textContent='';
+  try{ const info=await api('/api/info'); volumes=info.volumes; receiveDir=info.receive; $('devname').textContent=info.name;
+    try{localStorage.setItem('ibra_pin',PIN)}catch(e){}
+    $('login').classList.add('hidden'); $('app').classList.remove('hidden'); home(); }
+  catch(e){ $('loginErr').textContent = e.message=='pin' ? 'الرمز غلط' : 'ما گدرنا نتصل بالجهاز'; } }
+function tab(t){ for(const x of ['files','send','apps']){ $('t-'+x).classList.toggle('on',x==t); $('s-'+x).classList.toggle('hidden',x!=t); }
+  if(t=='apps') loadApps(); }
+function home(){ cur=null; $('crumb').textContent='الرئيسية';
+  $('list').innerHTML = volumes.map((v,i)=>`<div class="card" onclick="openDir(volumes[${i}].path)"><div class="ic">${v.kind=='usb'?'🔌':v.kind=='sd'?'💾':'📱'}</div><div class="meta"><div class="name">${esc(v.title)}</div><div class="sub">متاح ${fmt(v.free)} من ${fmt(v.total)}</div></div></div>`).join('')
+   + `<div class="card" onclick="openDir(receiveDir)"><div class="ic">📥</div><div class="meta"><div class="name">الملفات المستلمة</div><div class="sub">Download/Ibra APK Share/Received</div></div></div>`; }
+let items=[];
+async function openDir(p){ $('list').innerHTML='<p class="center sub">جارٍ التحميل…</p>';
+  try{ const j=await api('/api/list',{path:p}); cur=j; items=j.items;
+    const rel=j.path.substring(j.volumePath.length).split('/').filter(Boolean);
+    $('crumb').textContent=[j.volume].concat(rel).join(' ‏›‏ ');
+    $('list').innerHTML = items.length? items.map((it,i)=>`<div class="card" onclick="${it.dir?`openDir(items[${i}].path)`:`dl(${i})`}"><div class="ic">${icon(it.name,it.dir)}</div><div class="meta"><div class="name">${esc(it.name)}</div><div class="sub">${it.dir?'مجلد':fmt(it.size)} · ${new Date(it.modified).toLocaleDateString()}</div></div>${it.dir?'':'<div class="dl">⬇️</div>'}</div>`).join('') : '<p class="center sub">المجلد فارغ</p>';
+    window.scrollTo(0,0);
+  }catch(e){ $('list').innerHTML='<p class="center err">تعذر فتح المجلد</p>'; } }
+function up(){ if(!cur) return; if(cur.path==cur.volumePath) return home(); openDir(cur.path.substring(0,cur.path.lastIndexOf('/'))); }
+function dl(i){ const it=items[i]; location.href='/api/dl?'+new URLSearchParams({pin:PIN,path:it.path}); }
+function useCurrentDir(){ if(!cur){ alert('افتح مجلد بقسم الملفات أولاً'); return; } destDir=cur.path; $('destName').textContent=$('crumb').textContent; }
+async function sendFiles(list){ for(const f of list){ await sendOne(f); } $('files').value=''; }
+function sendOne(f){ return new Promise(res=>{
+  const box=document.createElement('div'); box.className='up';
+  box.innerHTML=`<div class="name">${esc(f.name)}</div><div class="sub">${fmt(f.size)} · <span>0%</span></div><div class="bar"><i></i></div>`;
+  $('uploads').prepend(box); const pct=box.querySelector('span'), bar=box.querySelector('i');
+  const q={pin:PIN,name:f.name}; if(destDir) q.dir=destDir;
+  const x=new XMLHttpRequest(); x.open('PUT','/api/up?'+new URLSearchParams(q));
+  x.upload.onprogress=e=>{ if(e.lengthComputable){ const p=Math.round(e.loaded*100/e.total); pct.textContent=p+'%'; bar.style.width=p+'%'; } };
+  x.onload=()=>{ if(x.status==200){ pct.textContent='✅ تم'; bar.style.width='100%'; } else { pct.innerHTML='<span class="err">فشل</span>'; } res(); };
+  x.onerror=()=>{ pct.innerHTML='<span class="err">انقطع الاتصال</span>'; res(); };
+  x.send(f); }); }
+async function loadApps(){ $('apps').innerHTML='<p class="center sub">جارٍ التحميل…</p>';
+  try{ const j=await api('/api/apps'); window._apps=j.apps;
+    $('apps').innerHTML=j.apps.map((a,i)=>`<div class="card" onclick="location.href='/api/apk?'+new URLSearchParams({pin:PIN,pkg:_apps[${i}].pkg})"><div class="ic">🤖</div><div class="meta"><div class="name">${esc(a.name)}</div><div class="sub">${esc(a.version)} · ${fmt(a.size)}</div></div><div class="dl">⬇️</div></div>`).join('');
+  }catch(e){ $('apps').innerHTML='<p class="center err">تعذر التحميل</p>'; } }
+// رمز من الـ QR أو محفوظ
+(function(){ const m=location.hash.match(/pin=(\d{4})/); let p=m?m[1]:null;
+  if(!p){ try{p=localStorage.getItem('ibra_pin')}catch(e){} }
+  if(p){ $('pin').value=p; login(); } })();
+$('pin').addEventListener('keyup',e=>{ if(e.key=='Enter'||$('pin').value.length==4) login(); });
+</script>
+</body>
+</html>

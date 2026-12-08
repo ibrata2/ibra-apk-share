@@ -73,10 +73,12 @@ public class MainActivity extends Activity implements AppAdapter.Listener {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         prefs = getSharedPreferences("ibra_apk_share", MODE_PRIVATE);
-        setupTabs(this, false);
+        setupTabs(this, 0);
         // افتح آخر قسم استُخدم (مفيد لشاشة السيارة)
-        if (savedInstanceState == null && "files".equals(prefs.getString("tab", "apps"))) {
-            startActivity(new Intent(this, FileManagerActivity.class));
+        if (savedInstanceState == null) {
+            String last = prefs.getString("tab", "apps");
+            if ("files".equals(last)) startActivity(new Intent(this, FileManagerActivity.class));
+            else if ("transfer".equals(last)) startActivity(new Intent(this, TransferActivity.class));
             overridePendingTransition(0, 0);
         }
 
@@ -202,32 +204,30 @@ public class MainActivity extends Activity implements AppAdapter.Listener {
         prefs.edit().putString("tab", "apps").apply();
     }
 
-    /** شريط التبويبات المشترك: التطبيقات | مدير الملفات. */
-    public static void setupTabs(final Activity a, final boolean filesActive) {
-        TextView apps = a.findViewById(R.id.tabApps);
-        TextView files = a.findViewById(R.id.tabFiles);
-        apps.setBackgroundResource(filesActive ? R.drawable.bg_tab_off : R.drawable.bg_tab_on);
-        files.setBackgroundResource(filesActive ? R.drawable.bg_tab_on : R.drawable.bg_tab_off);
-        apps.setAlpha(filesActive ? 0.75f : 1f);
-        files.setAlpha(filesActive ? 1f : 0.75f);
-        apps.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (filesActive) {
-                    a.finish();
+    /** شريط التبويبات المشترك: التطبيقات | الملفات | النقل. */
+    public static void setupTabs(final Activity a, final int active) {
+        int[] ids = {R.id.tabApps, R.id.tabFiles, R.id.tabTransfer};
+        final Class<?>[] cls = {MainActivity.class, FileManagerActivity.class, TransferActivity.class};
+        for (int i = 0; i < ids.length; i++) {
+            TextView t = a.findViewById(ids[i]);
+            if (t == null) continue;
+            final int idx = i;
+            t.setBackgroundResource(i == active ? R.drawable.bg_tab_on : R.drawable.bg_tab_off);
+            t.setAlpha(i == active ? 1f : 0.75f);
+            // على الشاشات الضيقة نخفي الأيقونات حتى يكفي النص
+            if (a.getResources().getConfiguration().screenWidthDp < 420) t.setCompoundDrawables(null, null, null, null);
+            t.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if (idx == active) return;
+                    Intent main = new Intent(a, MainActivity.class)
+                            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    if (idx == 0) a.startActivity(main);
+                    else a.startActivities(new Intent[]{main, new Intent(a, cls[idx])});
                     a.overridePendingTransition(0, 0);
                 }
-            }
-        });
-        files.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (!filesActive) {
-                    a.startActivity(new Intent(a, FileManagerActivity.class));
-                    a.overridePendingTransition(0, 0);
-                }
-            }
-        });
+            });
+        }
     }
 
     @Override
@@ -410,6 +410,13 @@ public class MainActivity extends Activity implements AppAdapter.Listener {
                 sendApps(one, false);
             }
         });
+        v.findViewById(R.id.dCloud).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View x) {
+                d.dismiss();
+                sendToCloud(one);
+            }
+        });
         v.findViewById(R.id.dOpen).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View x) {
@@ -559,6 +566,37 @@ public class MainActivity extends Activity implements AppAdapter.Listener {
             toast(getString(R.string.no_bluetooth));
         }
         safeStart(Intent.createChooser(send, getString(R.string.share_title)));
+    }
+
+    /** يجهز ملف APK ويفتح نافذة الإرسال بالسحابة. */
+    private void sendToCloud(final List<AppInfo> apps) {
+        showProgress(getString(R.string.preparing));
+        bg.execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    final ArrayList<File> files = ApkUtils.prepareShareFiles(MainActivity.this, apps, false);
+                    ui.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            hideProgress();
+                            String[] paths = new String[files.size()];
+                            for (int i = 0; i < paths.length; i++) paths[i] = files.get(i).getAbsolutePath();
+                            startActivity(new Intent(MainActivity.this, TransferActivity.class)
+                                    .putExtra(TransferActivity.EXTRA_CLOUD_PATHS, paths));
+                        }
+                    });
+                } catch (final Exception e) {
+                    ui.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            hideProgress();
+                            toast(getString(R.string.error_fmt, String.valueOf(e.getMessage())));
+                        }
+                    });
+                }
+            }
+        });
     }
 
     private ComponentName findBluetooth(Intent intent) {
