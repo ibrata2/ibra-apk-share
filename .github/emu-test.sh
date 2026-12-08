@@ -150,7 +150,7 @@ tap "تنزيل"; shot code_downloaded 10
 adb shell ls -la "/sdcard/Download/Ibra\ APK\ Share/Received/" | tee -a shots/log.txt
 curl -sS -m 30 -H "Accept: application/json" -o /dev/null -w "bin after once-download: %{http_code}\n" https://filebin.net/$BIN | tee -a shots/log.txt
 tap "فتح المجلد"; shot received_folder 4
-adb shell input keyevent KEYCODE_BACK; sleep 2
+tap "نقل الملفات"; sleep 3
 
 # 2) إرسال: التطبيق يرفع والرانر يتحقق
 tap "إرسال ملفات"; sleep 3
